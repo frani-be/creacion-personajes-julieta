@@ -1,5 +1,12 @@
 import type { ExportFormat } from '../types/character';
 
+export interface RenderedCharacterPng {
+  blob: Blob;
+  dataUrl: string;
+  file: File;
+  fileName: string;
+}
+
 function slugify(value: string): string {
   return (
     value
@@ -11,21 +18,21 @@ function slugify(value: string): string {
   );
 }
 
-export async function exportCharacterPng(
+export async function renderCharacterPng(
   svgEl: SVGSVGElement,
   characterName: string,
   moodPhrase: string,
   format: ExportFormat,
   backgroundHex: string
-): Promise<void> {
+): Promise<RenderedCharacterPng> {
   const clone = svgEl.cloneNode(true) as SVGSVGElement;
   clone.setAttribute('width', '1080');
   clone.setAttribute('height', '1080');
 
   const serializer = new XMLSerializer();
   const svgMarkup = serializer.serializeToString(clone);
-  const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
+  const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
 
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -68,12 +75,53 @@ export async function exportCharacterPng(
       ctx.drawImage(img, 0, 0, 1080, 1080);
     }
 
-    const pngUrl = canvas.toDataURL('image/png');
-    const link = document.createElement('a');
-    link.download = `${slugify(characterName)}-${format}.png`;
-    link.href = pngUrl;
-    link.click();
+    const fileName = `${slugify(characterName)}-${format}.png`;
+    const dataUrl = canvas.toDataURL('image/png');
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((result) => {
+        if (result) resolve(result);
+        else reject(new Error('Failed to create PNG blob'));
+      }, 'image/png');
+    });
+    const file = new File([blob], fileName, { type: 'image/png' });
+
+    return { blob, dataUrl, file, fileName };
   } finally {
     URL.revokeObjectURL(url);
+  }
+}
+
+export function triggerPngDownload(dataUrl: string, fileName: string): void {
+  const link = document.createElement('a');
+  link.download = fileName;
+  link.href = dataUrl;
+  link.click();
+}
+
+export async function exportCharacterPng(
+  svgEl: SVGSVGElement,
+  characterName: string,
+  moodPhrase: string,
+  format: ExportFormat,
+  backgroundHex: string
+): Promise<void> {
+  const rendered = await renderCharacterPng(
+    svgEl,
+    characterName,
+    moodPhrase,
+    format,
+    backgroundHex
+  );
+  triggerPngDownload(rendered.dataUrl, rendered.fileName);
+}
+
+export function canShareFiles(file: File): boolean {
+  if (typeof navigator === 'undefined' || !navigator.share || !navigator.canShare) {
+    return false;
+  }
+  try {
+    return navigator.canShare({ files: [file] });
+  } catch {
+    return false;
   }
 }

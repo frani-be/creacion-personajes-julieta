@@ -4,6 +4,7 @@ import {
   Download,
   Redo2,
   RotateCcw,
+  Share2,
   Shuffle,
   Smartphone,
   Sparkles,
@@ -14,6 +15,7 @@ import { CharacterSvg } from './components/CharacterSvg';
 import { ItemPicker } from './components/ItemPicker';
 import { PresetBar } from './components/PresetBar';
 import { SavedGallery } from './components/SavedGallery';
+import { ShareModal } from './components/ShareModal';
 import { MOOD_PHRASES } from './data/catalog';
 import { useCharacterStore } from './store/useCharacterStore';
 import type { ExportFormat } from './types/character';
@@ -22,6 +24,7 @@ import { exportCharacterPng } from './utils/exportPng';
 export function App() {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [isExporting, setIsExporting] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
 
   const {
     selection,
@@ -180,12 +183,21 @@ export function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => setIsShareOpen(true)}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d96b52] to-[#c94e6b] px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 cursor-pointer"
+            >
+              <Share2 className="h-4 w-4" />
+              Compartir en RRSS (Historia IG)
+            </button>
+
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 disabled={isExporting}
                 onClick={() => handleExport('avatar')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d96b52] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#bc553d] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d96b52] bg-[#fffdf9] px-4 py-2.5 text-sm font-semibold text-[#c5553c] transition hover:bg-[#fdf2ee] disabled:opacity-60 cursor-pointer"
               >
                 <Download className="h-4 w-4" />
                 Avatar PNG (1:1)
@@ -194,7 +206,7 @@ export function App() {
                 type="button"
                 disabled={isExporting}
                 onClick={() => handleExport('story')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d96b52] bg-[#fffdf9] px-4 py-3 text-sm font-semibold text-[#c5553c] transition hover:bg-[#fdf2ee] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e5d9ca] bg-[#fbf7f1] px-4 py-2.5 text-sm font-semibold text-[#52433c] transition hover:bg-[#f2e8da] disabled:opacity-60 cursor-pointer"
               >
                 <Smartphone className="h-4 w-4" />
                 Historia (9:16)
@@ -222,6 +234,15 @@ export function App() {
           onDelete={deleteSaved}
         />
       </div>
+
+      <ShareModal
+        open={isShareOpen}
+        onClose={() => setIsShareOpen(false)}
+        svgRef={svgRef}
+        characterName={selection.name}
+        moodPhrase={selection.mood}
+        backgroundHex={selection.colors.background}
+      />
     </div>
   );
 }
