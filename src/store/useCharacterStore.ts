@@ -5,6 +5,8 @@ import {
   CATALOG_ITEMS,
   DEFAULT_SELECTION,
   HAIR_PALETTE,
+  LOOK_PRESETS,
+  MOOD_PHRASES,
   OUTFIT_PALETTE,
   SKIN_PALETTE,
 } from '../data/catalog';
@@ -39,6 +41,7 @@ function pickRandom<T>(arr: T[]): T {
 function cloneSelection(sel: CharacterSelection): CharacterSelection {
   return {
     name: sel.name,
+    mood: sel.mood || MOOD_PHRASES[0],
     items: { ...sel.items },
     colors: { ...sel.colors },
   };
@@ -54,6 +57,8 @@ interface CharacterStore {
   setItem: (category: LayerCategory, itemId: string) => void;
   setColor: (category: keyof CharacterSelection['colors'], hex: string) => void;
   setName: (name: string) => void;
+  setMood: (mood: string) => void;
+  applyPreset: (presetId: string) => void;
   randomize: () => void;
   reset: () => void;
   undo: () => void;
@@ -101,11 +106,28 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       selection: { ...state.selection, name },
     })),
 
+  setMood: (mood) =>
+    set((state) => ({
+      selection: { ...state.selection, mood },
+    })),
+
+  applyPreset: (presetId) =>
+    set((state) => {
+      const preset = LOOK_PRESETS.find((p) => p.id === presetId);
+      if (!preset) return state;
+      return {
+        selection: cloneSelection(preset.selection),
+        past: [...state.past.slice(-(MAX_HISTORY - 1)), cloneSelection(state.selection)],
+        future: [],
+      };
+    }),
+
   randomize: () =>
     set((state) => {
       const byCategory = (cat: LayerCategory) => CATALOG_ITEMS.filter((i) => i.category === cat);
       const next: CharacterSelection = {
         name: state.selection.name,
+        mood: pickRandom(MOOD_PHRASES),
         items: {
           background: pickRandom(byCategory('background')).id,
           skin: pickRandom(byCategory('skin')).id,

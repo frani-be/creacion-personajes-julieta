@@ -14,6 +14,7 @@ function slugify(value: string): string {
 export async function exportCharacterPng(
   svgEl: SVGSVGElement,
   characterName: string,
+  moodPhrase: string,
   format: ExportFormat,
   backgroundHex: string
 ): Promise<void> {
@@ -52,7 +53,13 @@ export async function exportCharacterPng(
       ctx.fillStyle = '#352824';
       ctx.textAlign = 'center';
       ctx.font = '700 54px Georgia, serif';
-      ctx.fillText(characterName.trim() || 'Mi personaje', 540, 260);
+      ctx.fillText(characterName.trim() || 'Mi personaje', 540, 250);
+
+      if (moodPhrase.trim()) {
+        ctx.fillStyle = '#8a5d4b';
+        ctx.font = 'italic 500 34px Georgia, serif';
+        ctx.fillText(`"${moodPhrase.trim()}"`, 540, 1570);
+      }
 
       ctx.fillStyle = '#6e5f57';
       ctx.font = '500 30px system-ui, sans-serif';

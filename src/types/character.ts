@@ -33,6 +33,7 @@ export interface CategoryMeta {
 
 export interface CharacterSelection {
   name: string;
+  mood: string;
   items: Record<LayerCategory, string>;
   colors: {
     background: string;
@@ -41,6 +42,13 @@ export interface CharacterSelection {
     outfit: string;
     accessory: string;
   };
+}
+
+export interface LookPreset {
+  id: string;
+  label: string;
+  tagline: string;
+  selection: CharacterSelection;
 }
 
 export interface SavedCharacter {

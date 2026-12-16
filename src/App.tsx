@@ -12,7 +12,9 @@ import {
 import { CategoryTabs } from './components/CategoryTabs';
 import { CharacterSvg } from './components/CharacterSvg';
 import { ItemPicker } from './components/ItemPicker';
+import { PresetBar } from './components/PresetBar';
 import { SavedGallery } from './components/SavedGallery';
+import { MOOD_PHRASES } from './data/catalog';
 import { useCharacterStore } from './store/useCharacterStore';
 import type { ExportFormat } from './types/character';
 import { exportCharacterPng } from './utils/exportPng';
@@ -31,6 +33,8 @@ export function App() {
     setItem,
     setColor,
     setName,
+    setMood,
+    applyPreset,
     randomize,
     reset,
     undo,
@@ -47,6 +51,7 @@ export function App() {
       await exportCharacterPng(
         svgRef.current,
         selection.name,
+        selection.mood,
         format,
         selection.colors.background
       );
@@ -76,8 +81,15 @@ export function App() {
         <main className="grid gap-6 lg:grid-cols-[minmax(0,440px)_1fr]">
           {/* Columna izquierda: Lienzo y acciones */}
           <section className="flex flex-col gap-4 rounded-3xl border border-[#e9dfd2] bg-[#fffdf9] p-4 shadow-xs sm:p-5">
-            <div className="overflow-hidden rounded-2xl border border-[#eadfce] bg-[#f8efe2] shadow-inner">
+            <div className="relative overflow-hidden rounded-2xl border border-[#eadfce] bg-[#f8efe2] shadow-inner">
               <CharacterSvg ref={svgRef} selection={selection} className="block h-auto w-full" />
+              {selection.mood && (
+                <div className="pointer-events-none absolute right-3 bottom-3 left-3 flex justify-center">
+                  <span className="rounded-full border border-[#e7dac8] bg-[#fffdf9]/90 px-3.5 py-1 font-display text-xs italic text-[#5b463d] shadow-xs backdrop-blur-xs">
+                    &ldquo;{selection.mood}&rdquo;
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -143,6 +155,31 @@ export function App() {
               </button>
             </div>
 
+            <div>
+              <p className="mb-2 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
+                Frase de tu diario
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {MOOD_PHRASES.map((phrase) => {
+                  const isActive = selection.mood === phrase;
+                  return (
+                    <button
+                      key={phrase}
+                      type="button"
+                      onClick={() => setMood(phrase)}
+                      className={`rounded-full border px-3 py-1 text-xs transition cursor-pointer ${
+                        isActive
+                          ? 'border-[#d96b52] bg-[#fdf2ee] font-medium text-[#b54c35]'
+                          : 'border-[#e9dfd2] bg-[#fbf7f1] text-[#6e5f57] hover:border-[#d4c3b0]'
+                      }`}
+                    >
+                      {phrase}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <button
                 type="button"
@@ -165,8 +202,10 @@ export function App() {
             </div>
           </section>
 
-          {/* Columna derecha: Selector de capas */}
+          {/* Columna derecha: Presets y selector de capas */}
           <section className="flex flex-col gap-5 rounded-3xl border border-[#e9dfd2] bg-[#fffdf9] p-4 shadow-xs sm:p-6">
+            <PresetBar onApplyPreset={applyPreset} />
+            <hr className="border-[#efe6da]" />
             <CategoryTabs active={activeCategory} onSelect={setActiveCategory} />
             <ItemPicker
               category={activeCategory}
