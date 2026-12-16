@@ -1,11 +1,13 @@
 export type LayerCategory =
-  | 'background'
-  | 'skin'
+  | 'top'
+  | 'bottom'
+  | 'shoes'
+  | 'accessory'
   | 'hair'
   | 'eyes'
   | 'mouth'
-  | 'outfit'
-  | 'accessory';
+  | 'skin'
+  | 'background';
 
 export interface ColorOption {
   id: string;
@@ -15,20 +17,12 @@ export interface ColorOption {
 
 export interface CatalogItem {
   id: string;
-  label: string;
   category: LayerCategory;
-  /** Ruta a PNG/SVG transparente (1080x1080) en /assets/layers/... cuando se carguen ilustraciones reales */
-  assetUrl?: string;
-  /** Capa trasera opcional (por ejemplo, pelo largo detras del cuerpo) */
-  backAssetUrl?: string;
-  noneOption?: boolean;
-}
-
-export interface CategoryMeta {
-  id: LayerCategory;
   label: string;
-  supportsColor: boolean;
-  palette?: ColorOption[];
+  /** Ruta opcional a PNG/SVG transparente (1080x1080) ilustrado por Florencia */
+  assetUrl?: string;
+  /** Capa trasera opcional (ej. pelo largo que va detras del cuerpo) */
+  backAssetUrl?: string;
 }
 
 export interface CharacterSelection {
@@ -39,21 +33,23 @@ export interface CharacterSelection {
     background: string;
     skin: string;
     hair: string;
-    outfit: string;
+    top: string;
+    bottom: string;
+    shoes: string;
     accessory: string;
   };
+}
+
+export interface SavedCharacter {
+  id: string;
+  createdAt: string;
+  selection: CharacterSelection;
 }
 
 export interface LookPreset {
   id: string;
   label: string;
   tagline: string;
-  selection: CharacterSelection;
-}
-
-export interface SavedCharacter {
-  id: string;
-  createdAt: string;
   selection: CharacterSelection;
 }
 
@@ -74,6 +70,6 @@ export interface ScenarioOption {
   label: string;
   bgHex: string;
   accentHex: string;
-  /** Ruta opcional a ilustración de escenario real de Florencia (1080x1080) */
+  /** Ruta opcional a ilustracion de escenario real de Florencia (1080x1080) */
   assetUrl?: string;
 }

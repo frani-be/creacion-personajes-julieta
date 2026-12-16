@@ -2,13 +2,15 @@ import { create } from 'zustand';
 import {
   ACCESSORY_PALETTE,
   BACKGROUND_PALETTE,
+  BOTTOM_PALETTE,
   CATALOG_ITEMS,
   DEFAULT_SELECTION,
   HAIR_PALETTE,
   LOOK_PRESETS,
   MOOD_PHRASES,
-  OUTFIT_PALETTE,
+  SHOES_PALETTE,
   SKIN_PALETTE,
+  TOP_PALETTE,
 } from '../data/catalog';
 import type {
   CharacterSelection,
@@ -18,7 +20,7 @@ import type {
   SceneTemplateId,
 } from '../types/character';
 
-const STORAGE_KEY = 'julieta-personajes-gallery-v1';
+const STORAGE_KEY = 'julieta-personajes-gallery-v2';
 const MAX_HISTORY = 30;
 
 function loadGallery(): SavedCharacter[] {
@@ -80,7 +82,7 @@ interface CharacterStore {
 
 export const useCharacterStore = create<CharacterStore>((set, get) => ({
   selection: cloneSelection(DEFAULT_SELECTION),
-  activeCategory: 'hair',
+  activeCategory: 'top',
   sceneTemplate: 'selfie-julieta',
   scenario: 'escritorio',
   past: [],
@@ -138,24 +140,28 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
 
   randomize: () =>
     set((state) => {
-      const byCategory = (cat: LayerCategory) => CATALOG_ITEMS.filter((i) => i.category === cat);
+      const byCat = (cat: LayerCategory) => CATALOG_ITEMS.filter((i) => i.category === cat);
       const next: CharacterSelection = {
         name: state.selection.name,
         mood: pickRandom(MOOD_PHRASES),
         items: {
-          background: pickRandom(byCategory('background')).id,
-          skin: pickRandom(byCategory('skin')).id,
-          hair: pickRandom(byCategory('hair')).id,
-          eyes: pickRandom(byCategory('eyes')).id,
-          mouth: pickRandom(byCategory('mouth')).id,
-          outfit: pickRandom(byCategory('outfit')).id,
-          accessory: pickRandom(byCategory('accessory')).id,
+          top: pickRandom(byCat('top')).id,
+          bottom: pickRandom(byCat('bottom')).id,
+          shoes: pickRandom(byCat('shoes')).id,
+          accessory: pickRandom(byCat('accessory')).id,
+          hair: pickRandom(byCat('hair')).id,
+          eyes: pickRandom(byCat('eyes')).id,
+          mouth: pickRandom(byCat('mouth')).id,
+          skin: pickRandom(byCat('skin')).id,
+          background: pickRandom(byCat('background')).id,
         },
         colors: {
           background: pickRandom(BACKGROUND_PALETTE).hex,
           skin: pickRandom(SKIN_PALETTE).hex,
           hair: pickRandom(HAIR_PALETTE).hex,
-          outfit: pickRandom(OUTFIT_PALETTE).hex,
+          top: pickRandom(TOP_PALETTE).hex,
+          bottom: pickRandom(BOTTOM_PALETTE).hex,
+          shoes: pickRandom(SHOES_PALETTE).hex,
           accessory: pickRandom(ACCESSORY_PALETTE).hex,
         },
       };
@@ -178,34 +184,31 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       if (state.past.length === 0) return state;
       const previous = state.past[state.past.length - 1];
       return {
-        selection: previous,
+        selection: cloneSelection(previous),
         past: state.past.slice(0, -1),
-        future: [cloneSelection(state.selection), ...state.future],
+        future: [cloneSelection(state.selection), ...state.future].slice(0, MAX_HISTORY),
       };
     }),
 
   redo: () =>
     set((state) => {
       if (state.future.length === 0) return state;
-      const [next, ...rest] = state.future;
+      const next = state.future[0];
       return {
-        selection: next,
-        past: [...state.past, cloneSelection(state.selection)],
-        future: rest,
+        selection: cloneSelection(next),
+        past: [...state.past, cloneSelection(state.selection)].slice(-MAX_HISTORY),
+        future: state.future.slice(1),
       };
     }),
 
   saveCurrent: () => {
-    const { selection, savedCharacters } = get();
+    const state = get();
     const entry: SavedCharacter = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       createdAt: new Date().toISOString(),
-      selection: cloneSelection({
-        ...selection,
-        name: selection.name.trim() || 'Personaje Julieta',
-      }),
+      selection: cloneSelection(state.selection),
     };
-    const updated = [entry, ...savedCharacters].slice(0, 12);
+    const updated = [entry, ...state.savedCharacters].slice(0, 12);
     persistGallery(updated);
     set({ savedCharacters: updated });
   },
@@ -221,9 +224,10 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
       };
     }),
 
-  deleteSaved: (id) => {
-    const updated = get().savedCharacters.filter((c) => c.id !== id);
-    persistGallery(updated);
-    set({ savedCharacters: updated });
-  },
+  deleteSaved: (id) =>
+    set((state) => {
+      const updated = state.savedCharacters.filter((c) => c.id !== id);
+      persistGallery(updated);
+      return { savedCharacters: updated };
+    }),
 }));

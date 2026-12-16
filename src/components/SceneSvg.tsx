@@ -45,7 +45,7 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
       {/* 2. COMPOSICION DE PERSONAJES SEGUN PLANTILLA */}
       {sceneTemplate === 'solo' && (
         <g id="scene-solo">
-          <svg x="60" y="90" width="960" height="960" viewBox="0 0 1080 1080">
+          <svg x="60" y="40" width="960" height="960" viewBox="0 0 1080 1080">
             <CharacterSvg selection={selection} transparentBackground />
           </svg>
         </g>
@@ -53,19 +53,15 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
 
       {sceneTemplate === 'selfie-julieta' && (
         <g id="scene-selfie">
-          {/* Julieta inclinada suavemente desde la izquierda */}
-          <g transform="rotate(-6 340 650)">
-            <svg x="-55" y="185" width="760" height="760" viewBox="0 0 1080 1080">
-              <CharacterSvg selection={JULIETA_CHARACTER} transparentBackground />
-            </svg>
-          </g>
-          {/* Tu personaje protagonista a la derecha */}
-          <g transform="rotate(4 720 640)">
-            <svg x="330" y="160" width="790" height="790" viewBox="0 0 1080 1080">
-              <CharacterSvg selection={selection} transparentBackground />
-            </svg>
-          </g>
-          {/* Marco tipo selfie / polaroid + stickers */}
+          {/* Julieta cuerpo completo a la izquierda */}
+          <svg x="-30" y="135" width="760" height="760" viewBox="0 0 1080 1080">
+            <CharacterSvg selection={JULIETA_CHARACTER} transparentBackground />
+          </svg>
+          {/* Tu personaje cuerpo completo a la derecha */}
+          <svg x="350" y="135" width="760" height="760" viewBox="0 0 1080 1080">
+            <CharacterSvg selection={selection} transparentBackground />
+          </svg>
+          {/* Marco tipo polaroid + stickers */}
           <g id="selfie-frame-overlay">
             <rect
               x="36"
@@ -89,25 +85,25 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
               strokeWidth="4"
             />
             {/* Sticker corazon arriba derecha */}
-            <g transform="translate(885 110) rotate(12)">
-              <circle cx="0" cy="0" r="52" fill="#fffdf9" stroke={INK} strokeWidth="6" />
+            <g transform="translate(890 108) rotate(12)">
+              <circle cx="0" cy="0" r="48" fill="#fffdf9" stroke={INK} strokeWidth="6" />
               <path
-                d="M0 20 C-26 2, -28 -20, -11 -22 C-2 -23, 0 -13, 0 -13 C0 -13, 2 -23, 11 -22 C28 -20, 26 2, 0 20 Z"
+                d="M0 18 C-24 2, -26 -18, -10 -20 C-2 -21, 0 -12, 0 -12 C0 -12, 2 -21, 10 -20 C26 -18, 24 2, 0 18 Z"
                 fill="#d96b52"
                 stroke={INK}
                 strokeWidth="5"
               />
             </g>
             {/* Etiqueta Julieta */}
-            <g transform="translate(115 100) rotate(-6)">
-              <rect x="0" y="0" width="215" height="58" rx="29" fill="#fffdf9" stroke={INK} strokeWidth="5" />
+            <g transform="translate(105 96) rotate(-5)">
+              <rect x="0" y="0" width="215" height="56" rx="28" fill="#fffdf9" stroke={INK} strokeWidth="5" />
               <text
                 x="107"
-                y="38"
+                y="36"
                 textAnchor="middle"
                 fill={INK}
                 fontFamily="Georgia, serif"
-                fontSize="26"
+                fontSize="25"
                 fontWeight="700"
               >
                 Selfie + Julieta
@@ -119,19 +115,17 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
 
       {sceneTemplate === 'amigos' && (
         <g id="scene-friends">
-          {/* Amigos atras izquierda y derecha */}
-          <svg x="-40" y="190" width="560" height="560" viewBox="0 0 1080 1080">
+          {/* Grupo completo de cuerpo entero: Sofi, Julieta, Tu personaje, Mateo */}
+          <svg x="-90" y="255" width="560" height="560" viewBox="0 0 1080 1080">
             <CharacterSvg selection={FRIEND_ONE_CHARACTER} transparentBackground />
           </svg>
-          <svg x="560" y="195" width="560" height="560" viewBox="0 0 1080 1080">
+          <svg x="610" y="255" width="560" height="560" viewBox="0 0 1080 1080">
             <CharacterSvg selection={FRIEND_TWO_CHARACTER} transparentBackground />
           </svg>
-          {/* Julieta al frente izquierda */}
-          <svg x="85" y="340" width="620" height="620" viewBox="0 0 1080 1080">
+          <svg x="95" y="305" width="600" height="600" viewBox="0 0 1080 1080">
             <CharacterSvg selection={JULIETA_CHARACTER} transparentBackground />
           </svg>
-          {/* Tu personaje al frente derecha */}
-          <svg x="385" y="330" width="640" height="640" viewBox="0 0 1080 1080">
+          <svg x="385" y="305" width="600" height="600" viewBox="0 0 1080 1080">
             <CharacterSvg selection={selection} transparentBackground />
           </svg>
           {/* Guirnalda superior de celebracion */}
@@ -148,51 +142,29 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
       {sceneTemplate === 'cafe-julieta' && (
         <g id="scene-cafe">
           {/* Julieta a la izquierda */}
-          <svg x="10" y="185" width="660" height="660" viewBox="0 0 1080 1080">
+          <svg x="-10" y="130" width="700" height="700" viewBox="0 0 1080 1080">
             <CharacterSvg selection={JULIETA_CHARACTER} transparentBackground />
           </svg>
           {/* Tu personaje a la derecha */}
-          <svg x="405" y="175" width="675" height="675" viewBox="0 0 1080 1080">
+          <svg x="390" y="130" width="700" height="700" viewBox="0 0 1080 1080">
             <CharacterSvg selection={selection} transparentBackground />
           </svg>
-          {/* Mesa de madera + tazas + agenda abierta */}
+          {/* Mesita baja de cafe al centro para que se vean los outfits */}
           <g id="cafe-table">
-            <rect x="0" y="835" width="1080" height="245" fill="#d9b48f" stroke={INK} strokeWidth="10" />
-            <line x1="0" y1="868" x2="1080" y2="868" stroke={INK} strokeOpacity="0.18" strokeWidth="6" />
-            {/* Agenda abierta al centro */}
-            <path
-              d="M415 865 L535 850 L535 1010 L405 1022 Z"
-              fill="#fffdf9"
-              stroke={INK}
-              strokeWidth="8"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M665 865 L545 850 L545 1010 L675 1022 Z"
-              fill="#fffdf9"
-              stroke={INK}
-              strokeWidth="8"
-              strokeLinejoin="round"
-            />
-            <line x1="435" y1="905" x2="515" y2="898" stroke={INK} strokeOpacity="0.3" strokeWidth="5" />
-            <line x1="435" y1="935" x2="510" y2="928" stroke={INK} strokeOpacity="0.3" strokeWidth="5" />
-            <line x1="565" y1="898" x2="645" y2="905" stroke={INK} strokeOpacity="0.3" strokeWidth="5" />
-            <line x1="565" y1="928" x2="640" y2="935" stroke={INK} strokeOpacity="0.3" strokeWidth="5" />
-            {/* Taza izquierda */}
-            <rect x="195" y="875" width="98" height="84" rx="18" fill="#d96b52" stroke={INK} strokeWidth="8" />
-            <path d="M293 896 C322 896, 322 938, 293 938" fill="none" stroke={INK} strokeWidth="8" />
-            <path d="M225 852 Q235 828 225 808" fill="none" stroke={INK} strokeOpacity="0.4" strokeWidth="6" strokeLinecap="round" />
-            <path d="M258 850 Q268 826 258 806" fill="none" stroke={INK} strokeOpacity="0.4" strokeWidth="6" strokeLinecap="round" />
-            {/* Taza derecha */}
-            <rect x="785" y="875" width="98" height="84" rx="18" fill="#88a487" stroke={INK} strokeWidth="8" />
-            <path d="M785 896 C756 896, 756 938, 785 938" fill="none" stroke={INK} strokeWidth="8" />
-            <path d="M820 852 Q830 828 820 808" fill="none" stroke={INK} strokeOpacity="0.4" strokeWidth="6" strokeLinecap="round" />
-            <path d="M852 850 Q862 826 852 806" fill="none" stroke={INK} strokeOpacity="0.4" strokeWidth="6" strokeLinecap="round" />
+            <rect x="330" y="838" width="420" height="34" rx="14" fill="#d9b48f" stroke={INK} strokeWidth="8" />
+            <rect x="368" y="872" width="22" height="120" rx="8" fill="#c79b71" stroke={INK} strokeWidth="8" />
+            <rect x="690" y="872" width="22" height="120" rx="8" fill="#c79b71" stroke={INK} strokeWidth="8" />
+            {/* Agenda abierta */}
+            <path d="M475 796 L540 788 L540 842 L470 846 Z" fill="#fffdf9" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+            <path d="M605 796 L540 788 L540 842 L610 846 Z" fill="#fffdf9" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+            {/* Tazas */}
+            <rect x="380" y="790" width="54" height="48" rx="12" fill="#d96b52" stroke={INK} strokeWidth="7" />
+            <rect x="646" y="790" width="54" height="48" rx="12" fill="#88a487" stroke={INK} strokeWidth="7" />
           </g>
         </g>
       )}
 
-      {/* 3. DETALLE DE MOOD (estrellitas/destellos sutiles) */}
+      {/* 3. DETALLE DE MOOD */}
       <MoodAccents mood={selection.mood} accent={scenarioMeta.accentHex} />
     </svg>
   );
@@ -202,7 +174,6 @@ function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }
   if (id === 'cafeteria') {
     return (
       <g>
-        {/* Toldo rayado superior */}
         {Array.from({ length: 9 }).map((_, idx) => (
           <path
             key={idx}
@@ -211,7 +182,6 @@ function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }
             fillOpacity={idx % 2 === 0 ? '0.28' : '0.7'}
           />
         ))}
-        {/* Ventana calida de fondo */}
         <rect x="140" y="210" width="800" height="430" rx="36" fill="#fffdf8" fillOpacity="0.45" stroke={INK} strokeOpacity="0.14" strokeWidth="8" />
         <line x1="540" y1="210" x2="540" y2="640" stroke={INK} strokeOpacity="0.12" strokeWidth="8" />
       </g>
@@ -222,13 +192,11 @@ function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }
     return (
       <g>
         <circle cx="845" cy="185" r="88" fill="#f7cf78" fillOpacity="0.6" />
-        {/* Nubes */}
         <g fill="#ffffff" fillOpacity="0.72">
           <ellipse cx="235" cy="195" rx="95" ry="42" />
           <ellipse cx="290" cy="175" rx="68" ry="38" />
           <ellipse cx="645" cy="245" rx="75" ry="32" />
         </g>
-        {/* Colinas suaves */}
         <path d="M0 780 Q280 650 580 770 Q840 675 1080 760 L1080 1080 L0 1080 Z" fill="#9eb89b" fillOpacity="0.45" />
         <path d="M0 860 Q360 760 720 865 Q910 815 1080 860 L1080 1080 L0 1080 Z" fill="#82a37f" fillOpacity="0.4" />
       </g>
@@ -262,7 +230,6 @@ function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }
     );
   }
 
-  // Default: escritorio agenda
   const dots = [];
   for (let x = 90; x < 1080; x += 90) {
     for (let y = 90; y < 1080; y += 90) {
@@ -272,7 +239,6 @@ function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }
   return (
     <g>
       {dots}
-      {/* Cintas washi tape en las esquinas */}
       <rect x="-25" y="65" width="230" height="46" rx="6" transform="rotate(-24 90 88)" fill="#f3c8be" fillOpacity="0.8" />
       <rect x="875" y="65" width="230" height="46" rx="6" transform="rotate(24 990 88)" fill="#9eb39d" fillOpacity="0.7" />
     </g>

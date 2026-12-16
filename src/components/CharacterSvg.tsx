@@ -22,8 +22,12 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
     const eyesItem = findItem(items.eyes);
     const mouthItem = findItem(items.mouth);
     const skinItem = findItem(items.skin);
-    const outfitItem = findItem(items.outfit);
+    const topItem = findItem(items.top);
+    const bottomItem = findItem(items.bottom);
+    const shoesItem = findItem(items.shoes);
     const accItem = findItem(items.accessory);
+
+    const bottomOverTop = items.bottom === 'bottom-dress' || items.bottom === 'bottom-overall';
 
     return (
       <svg
@@ -46,6 +50,9 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           </g>
         )}
 
+        {/* Sombra sutil en el suelo */}
+        <ellipse cx="540" cy="996" rx="175" ry="22" fill={INK} fillOpacity="0.1" />
+
         {/* 2. CAPA PELO TRASERO */}
         <g id="layer-hair-back">
           {hairItem?.backAssetUrl ? (
@@ -55,25 +62,54 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           )}
         </g>
 
-        {/* 3. CAPA CUERPO Y PIEL */}
+        {/* 3. CAPA CUERPO COMPLETO Y PIEL */}
         <g id="layer-skin">
           {skinItem?.assetUrl ? (
             <image href={skinItem.assetUrl} width="1080" height="1080" />
           ) : (
-            <BodyPlaceholder id={items.skin} skinColor={colors.skin} />
+            <FullBodyPlaceholder id={items.skin} skinColor={colors.skin} />
           )}
         </g>
 
-        {/* 4. CAPA ROPA */}
-        <g id="layer-outfit">
-          {outfitItem?.assetUrl ? (
-            <image href={outfitItem.assetUrl} width="1080" height="1080" />
+        {/* 4. CAPA CALZADO */}
+        <g id="layer-shoes">
+          {shoesItem?.assetUrl ? (
+            <image href={shoesItem.assetUrl} width="1080" height="1080" />
           ) : (
-            <OutfitPlaceholder id={items.outfit} color={colors.outfit} />
+            <ShoesPlaceholder id={items.shoes} color={colors.shoes} />
           )}
         </g>
 
-        {/* 5. CAPA OJOS */}
+        {/* 5 y 6. CAPAS ROPA (Parte superior + Parte inferior / Vestido) */}
+        {!bottomOverTop && (
+          <g id="layer-bottom">
+            {bottomItem?.assetUrl ? (
+              <image href={bottomItem.assetUrl} width="1080" height="1080" />
+            ) : (
+              <BottomPlaceholder id={items.bottom} color={colors.bottom} />
+            )}
+          </g>
+        )}
+
+        <g id="layer-top">
+          {topItem?.assetUrl ? (
+            <image href={topItem.assetUrl} width="1080" height="1080" />
+          ) : (
+            <TopPlaceholder id={items.top} color={colors.top} />
+          )}
+        </g>
+
+        {bottomOverTop && (
+          <g id="layer-bottom">
+            {bottomItem?.assetUrl ? (
+              <image href={bottomItem.assetUrl} width="1080" height="1080" />
+            ) : (
+              <BottomPlaceholder id={items.bottom} color={colors.bottom} />
+            )}
+          </g>
+        )}
+
+        {/* 7. CAPA OJOS */}
         <g id="layer-eyes">
           {eyesItem?.assetUrl ? (
             <image href={eyesItem.assetUrl} width="1080" height="1080" />
@@ -82,7 +118,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           )}
         </g>
 
-        {/* 6. CAPA BOCA / EXPRESION */}
+        {/* 8. CAPA BOCA / EXPRESION */}
         <g id="layer-mouth">
           {mouthItem?.assetUrl ? (
             <image href={mouthItem.assetUrl} width="1080" height="1080" />
@@ -91,7 +127,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           )}
         </g>
 
-        {/* 7. CAPA PELO DELANTERO */}
+        {/* 9. CAPA PELO DELANTERO */}
         <g id="layer-hair-front">
           {hairItem?.assetUrl ? (
             <image href={hairItem.assetUrl} width="1080" height="1080" />
@@ -100,7 +136,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           )}
         </g>
 
-        {/* 8. CAPA ACCESORIOS */}
+        {/* 10. CAPA ACCESORIOS */}
         <g id="layer-accessory">
           {accItem?.assetUrl ? (
             <image href={accItem.assetUrl} width="1080" height="1080" />
@@ -128,292 +164,392 @@ function BackgroundPlaceholder({ id }: { id: string }) {
   if (id === 'bg-sun') {
     return (
       <g>
-        <circle cx="540" cy="490" r="350" fill="#ffffff" fillOpacity="0.45" />
-        <circle cx="540" cy="490" r="285" fill="#f7c96d" fillOpacity="0.32" />
+        <circle cx="540" cy="480" r="360" fill="#ffffff" fillOpacity="0.45" />
+        <circle cx="540" cy="480" r="290" fill="#f7c96d" fillOpacity="0.3" />
       </g>
     );
   }
 
-  if (id === 'bg-botanical') {
+  if (id === 'bg-stars') {
+    const pts = [
+      [165, 190], [885, 185], [210, 480], [885, 510], [185, 810], [875, 800],
+    ];
     return (
-      <g stroke={INK} strokeOpacity="0.16" strokeWidth="6" fill="none" strokeLinecap="round">
-        <path d="M110 260 C150 180, 220 150, 270 120" />
-        <ellipse cx="165" cy="185" rx="34" ry="18" transform="rotate(-35 165 185)" fill="#88a487" fillOpacity="0.35" />
-        <ellipse cx="220" cy="155" rx="30" ry="15" transform="rotate(-25 220 155)" fill="#88a487" fillOpacity="0.35" />
-        <path d="M970 250 C920 180, 860 155, 815 125" />
-        <ellipse cx="910" cy="190" rx="34" ry="18" transform="rotate(35 910 190)" fill="#d96b52" fillOpacity="0.25" />
-        <ellipse cx="860" cy="155" rx="30" ry="15" transform="rotate(25 860 155)" fill="#d96b52" fillOpacity="0.25" />
-        <circle cx="170" cy="870" r="14" fill="#d96b52" fillOpacity="0.3" stroke="none" />
-        <circle cx="915" cy="840" r="18" fill="#88a487" fillOpacity="0.35" stroke="none" />
+      <g fill="#d99a4e" fillOpacity="0.5">
+        {pts.map(([x, y], idx) => (
+          <path
+            key={idx}
+            d={`M${x} ${y - 20} L${x + 6} ${y - 6} L${x + 20} ${y} L${x + 6} ${y + 6} L${x} ${y + 20} L${x - 6} ${y + 6} L${x - 20} ${y} L${x - 6} ${y - 6} Z`}
+          />
+        ))}
       </g>
     );
   }
 
-  // Default: bg-dots
   const dots = [];
   for (let x = 90; x < 1080; x += 90) {
     for (let y = 90; y < 1080; y += 90) {
-      dots.push(<circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill={INK} fillOpacity="0.13" />);
+      dots.push(<circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill={INK} fillOpacity="0.14" />);
     }
   }
   return <g>{dots}</g>;
 }
 
 function HairBackPlaceholder({ id, color }: { id: string; color: string }) {
-  if (id === 'hair-wavy') {
+  if (id === 'hair-long') {
     return (
       <path
-        d="M315 390 C260 520, 285 690, 250 850 C340 890, 440 860, 540 865 C640 860, 740 890, 830 850 C795 690, 820 520, 765 390 C725 240, 650 185, 540 185 C430 185, 355 240, 315 390 Z"
+        d="M395 230 C365 340, 355 480, 378 585 C430 615, 650 615, 702 585 C725 480, 715 340, 685 230 C660 115, 420 115, 395 230 Z"
         fill={color}
         stroke={INK}
-        strokeWidth="12"
+        strokeWidth="9"
         strokeLinejoin="round"
       />
     );
   }
-
   if (id === 'hair-buns') {
     return (
-      <g fill={color} stroke={INK} strokeWidth="12">
-        <circle cx="330" cy="260" r="88" />
-        <circle cx="750" cy="260" r="88" />
-        <ellipse cx="540" cy="400" rx="220" ry="205" />
+      <g fill={color} stroke={INK} strokeWidth="9">
+        <circle cx="408" cy="135" r="54" />
+        <circle cx="672" cy="135" r="54" />
+        <ellipse cx="540" cy="215" rx="135" ry="125" />
       </g>
     );
   }
-
   if (id === 'hair-curly') {
+    const puffs = [
+      [410, 175, 58], [670, 175, 58], [390, 260, 56], [690, 260, 56],
+      [420, 330, 50], [660, 330, 50], [470, 120, 56], [610, 120, 56], [540, 108, 60],
+    ];
     return (
-      <g fill={color} stroke={INK} strokeWidth="12">
-        <circle cx="335" cy="360" r="90" />
-        <circle cx="315" cy="495" r="86" />
-        <circle cx="355" cy="610" r="78" />
-        <circle cx="745" cy="360" r="90" />
-        <circle cx="765" cy="495" r="86" />
-        <circle cx="725" cy="610" r="78" />
-        <circle cx="430" cy="245" r="95" />
-        <circle cx="650" cy="245" r="95" />
-        <circle cx="540" cy="220" r="102" />
+      <g fill={color} stroke={INK} strokeWidth="9">
+        {puffs.map(([cx, cy, r], i) => (
+          <circle key={i} cx={cx} cy={cy} r={r} />
+        ))}
       </g>
     );
   }
-
   if (id === 'hair-short') {
     return (
-      <path
-        d="M335 430 C325 270, 415 190, 540 190 C665 190, 755 270, 745 430 C740 480, 725 510, 705 530 L375 530 C355 510, 340 480, 335 430 Z"
-        fill={color}
-        stroke={INK}
-        strokeWidth="12"
-        strokeLinejoin="round"
-      />
+      <ellipse cx="540" cy="200" rx="130" ry="118" fill={color} stroke={INK} strokeWidth="9" />
     );
   }
-
-  // Default: hair-bob
+  // hair-bob
   return (
     <path
-      d="M325 415 C300 540, 315 655, 355 705 C420 735, 660 735, 725 705 C765 655, 780 540, 755 415 C730 250, 650 185, 540 185 C430 185, 350 250, 325 415 Z"
+      d="M402 225 C388 300, 396 368, 434 392 C480 412, 600 412, 646 392 C684 368, 692 300, 678 225 C662 115, 418 115, 402 225 Z"
       fill={color}
       stroke={INK}
-      strokeWidth="12"
+      strokeWidth="9"
       strokeLinejoin="round"
     />
   );
 }
 
-function BodyPlaceholder({ id, skinColor }: { id: string; skinColor: string }) {
+function FullBodyPlaceholder({ id, skinColor }: { id: string; skinColor: string }) {
   return (
     <g>
-      {/* Cuello y hombros */}
+      {/* Piernas */}
+      <rect x="476" y="615" width="46" height="315" rx="22" fill={skinColor} stroke={INK} strokeWidth="9" />
+      <rect x="558" y="615" width="46" height="315" rx="22" fill={skinColor} stroke={INK} strokeWidth="9" />
+
+      {/* Brazos y manos */}
       <path
-        d="M475 630 L475 745 C475 775, 605 775, 605 745 L605 630 Z"
+        d="M450 422 C412 480, 395 552, 396 626 C397 648, 426 650, 432 628 C440 568, 452 515, 474 475"
         fill={skinColor}
-        stroke={INK}
-        strokeWidth="12"
-        strokeLinejoin="round"
-      />
-      {/* Orejas */}
-      <circle cx="355" cy="495" r="42" fill={skinColor} stroke={INK} strokeWidth="12" />
-      <circle cx="725" cy="495" r="42" fill={skinColor} stroke={INK} strokeWidth="12" />
-      {/* Cabeza */}
-      <path
-        d="M362 470 C362 325, 435 260, 540 260 C645 260, 718 325, 718 470 C718 595, 638 675, 540 675 C442 675, 362 595, 362 470 Z"
-        fill={skinColor}
-        stroke={INK}
-        strokeWidth="12"
-        strokeLinejoin="round"
-      />
-      {/* Nariz sutil */}
-      <path
-        d="M538 485 C532 505, 534 518, 546 520"
-        fill="none"
         stroke={INK}
         strokeWidth="9"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {/* Rubor / pecas */}
-      <ellipse
-        cx="428"
-        cy="530"
-        rx={id === 'skin-hearts' ? 42 : 34}
-        ry={id === 'skin-hearts' ? 24 : 18}
-        fill="#eb8a82"
-        fillOpacity={id === 'skin-hearts' ? '0.5' : '0.35'}
+      <path
+        d="M630 422 C668 480, 685 552, 684 626 C683 648, 654 650, 648 628 C640 568, 628 515, 606 475"
+        fill={skinColor}
+        stroke={INK}
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <ellipse
-        cx="652"
-        cy="530"
-        rx={id === 'skin-hearts' ? 42 : 34}
-        ry={id === 'skin-hearts' ? 24 : 18}
-        fill="#eb8a82"
-        fillOpacity={id === 'skin-hearts' ? '0.5' : '0.35'}
+
+      {/* Torso base */}
+      <path
+        d="M458 408 C458 395, 622 395, 622 408 L612 630 L468 630 Z"
+        fill={skinColor}
+        stroke={INK}
+        strokeWidth="9"
+        strokeLinejoin="round"
       />
+
+      {/* Cuello */}
+      <rect x="514" y="346" width="52" height="68" rx="22" fill={skinColor} stroke={INK} strokeWidth="9" />
+
+      {/* Orejas */}
+      <ellipse cx="426" cy="252" rx="18" ry="25" fill={skinColor} stroke={INK} strokeWidth="9" />
+      <ellipse cx="654" cy="252" rx="18" ry="25" fill={skinColor} stroke={INK} strokeWidth="9" />
+
+      {/* Cabeza */}
+      <ellipse cx="540" cy="245" rx="114" ry="120" fill={skinColor} stroke={INK} strokeWidth="9" />
+
+      {/* Rubor mejillas */}
+      <ellipse cx="468" cy="276" rx="22" ry="13" fill="#eb8b82" fillOpacity="0.48" />
+      <ellipse cx="612" cy="276" rx="22" ry="13" fill="#eb8b82" fillOpacity="0.48" />
+
       {id === 'skin-freckles' && (
-        <g fill={INK} fillOpacity="0.45">
-          <circle cx="412" cy="522" r="4" />
-          <circle cx="432" cy="534" r="4" />
-          <circle cx="448" cy="520" r="3.5" />
-          <circle cx="632" cy="520" r="3.5" />
-          <circle cx="648" cy="534" r="4" />
-          <circle cx="668" cy="522" r="4" />
+        <g fill="#9e5a44" fillOpacity="0.58">
+          <circle cx="458" cy="272" r="3" />
+          <circle cx="472" cy="280" r="3" />
+          <circle cx="482" cy="270" r="2.8" />
+          <circle cx="600" cy="270" r="2.8" />
+          <circle cx="612" cy="280" r="3" />
+          <circle cx="624" cy="272" r="3" />
         </g>
       )}
+
+      {id === 'skin-hearts' && (
+        <path
+          d="M614 275 C614 268, 623 265, 626 271 C629 265, 638 268, 638 275 C638 283, 626 290, 626 290 C626 290, 614 283, 614 275 Z"
+          fill="#d96b52"
+        />
+      )}
+
+      {/* Naricita */}
+      <path d="M536 258 C533 268, 539 273, 545 270" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" />
     </g>
   );
 }
 
-function OutfitPlaceholder({ id, color }: { id: string; color: string }) {
-  const clipId = useId();
-  const baseTorso =
-    'M295 1080 C305 865, 370 760, 470 740 C510 770, 570 770, 610 740 C710 760, 775 865, 785 1080 Z';
-
-  if (id === 'outfit-stripes') {
+function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
+  if (id === 'shoes-sneakers') {
     return (
       <g>
-        <path d={baseTorso} fill="#fffaf3" stroke={INK} strokeWidth="12" strokeLinejoin="round" />
-        <clipPath id={clipId}>
-          <path d={baseTorso} />
-        </clipPath>
-        <g clipPath={`url(#${clipId})`}>
-          {[800, 860, 920, 980, 1040].map((y) => (
-            <rect key={y} x="270" y={y} width="540" height="26" fill={color} />
-          ))}
-        </g>
-        <path d={baseTorso} fill="none" stroke={INK} strokeWidth="12" strokeLinejoin="round" />
+        {/* Calcetines cortos */}
+        <rect x="476" y="888" width="46" height="40" fill="#fffdf9" stroke={INK} strokeWidth="8" />
+        <rect x="558" y="888" width="46" height="40" fill="#fffdf9" stroke={INK} strokeWidth="8" />
+        {/* Zapatilla izquierda */}
+        <path d="M452 932 C452 912, 524 912, 526 932 L526 972 C526 984, 444 986, 444 970 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <rect x="444" y="968" width="82" height="16" rx="6" fill="#fffdf9" stroke={INK} strokeWidth="7" />
+        {/* Zapatilla derecha */}
+        <path d="M554 932 C556 912, 628 912, 628 932 L636 970 C636 986, 554 984, 554 972 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <rect x="554" y="968" width="82" height="16" rx="6" fill="#fffdf9" stroke={INK} strokeWidth="7" />
       </g>
     );
   }
 
-  if (id === 'outfit-overall') {
+  if (id === 'shoes-boots') {
     return (
-      <g>
-        <path d={baseTorso} fill="#fffaf3" stroke={INK} strokeWidth="12" strokeLinejoin="round" />
-        <path
-          d="M405 765 L450 765 L450 885 L630 885 L630 765 L675 765 L700 1080 L380 1080 Z"
-          fill={color}
-          stroke={INK}
-          strokeWidth="12"
-          strokeLinejoin="round"
-        />
-        <circle cx="430" cy="895" r="14" fill="#f2d089" stroke={INK} strokeWidth="8" />
-        <circle cx="650" cy="895" r="14" fill="#f2d089" stroke={INK} strokeWidth="8" />
+      <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+        <path d="M472 858 L526 858 L526 978 L446 978 C446 948, 472 938, 472 918 Z" />
+        <path d="M554 858 L608 858 L608 918 C608 938, 634 948, 634 978 L554 978 Z" />
       </g>
     );
   }
 
-  if (id === 'outfit-collar') {
+  if (id === 'shoes-loafers') {
     return (
       <g>
-        <path d={baseTorso} fill={color} stroke={INK} strokeWidth="12" strokeLinejoin="round" />
-        <path
-          d="M465 742 L540 818 L430 835 Z"
-          fill="#fffdf9"
-          stroke={INK}
-          strokeWidth="10"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M615 742 L540 818 L650 835 Z"
-          fill="#fffdf9"
-          stroke={INK}
-          strokeWidth="10"
-          strokeLinejoin="round"
-        />
+        <rect x="476" y="886" width="46" height="42" fill="#f5ede0" stroke={INK} strokeWidth="8" />
+        <rect x="558" y="886" width="46" height="42" fill="#f5ede0" stroke={INK} strokeWidth="8" />
+        <path d="M450 936 C456 920, 524 920, 526 940 L526 978 L446 978 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <path d="M554 940 C556 920, 624 920, 630 936 L634 978 L554 978 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <line x1="468" y1="948" x2="508" y2="948" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
+        <line x1="572" y1="948" x2="612" y2="948" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
       </g>
     );
   }
 
-  // Default: outfit-sweater
+  // shoes-maryjane
   return (
     <g>
-      <path d={baseTorso} fill={color} stroke={INK} strokeWidth="12" strokeLinejoin="round" />
-      <rect
-        x="458"
-        y="710"
-        width="164"
-        height="72"
-        rx="28"
-        fill={color}
-        stroke={INK}
-        strokeWidth="12"
-      />
-      <line x1="496" y1="716" x2="496" y2="776" stroke={INK} strokeOpacity="0.25" strokeWidth="6" />
-      <line x1="540" y1="716" x2="540" y2="776" stroke={INK} strokeOpacity="0.25" strokeWidth="6" />
-      <line x1="584" y1="716" x2="584" y2="776" stroke={INK} strokeOpacity="0.25" strokeWidth="6" />
+      {/* Calcetines altos blancos */}
+      <rect x="476" y="852" width="46" height="78" fill="#fffdf9" stroke={INK} strokeWidth="8" />
+      <rect x="558" y="852" width="46" height="78" fill="#fffdf9" stroke={INK} strokeWidth="8" />
+      {/* Zapatos Mary Jane */}
+      <path d="M450 946 C454 924, 524 924, 526 946 L526 980 L446 980 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+      <path d="M554 946 C556 924, 626 924, 630 946 L634 980 L554 980 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+      {/* Correa */}
+      <line x1="472" y1="934" x2="522" y2="934" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+      <line x1="558" y1="934" x2="608" y2="934" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function BottomPlaceholder({ id, color }: { id: string; color: string }) {
+  if (id === 'bottom-skirt') {
+    return (
+      <g>
+        <path
+          d="M462 595 L618 595 L664 776 C600 792, 480 792, 416 776 Z"
+          fill={color}
+          stroke={INK}
+          strokeWidth="9"
+          strokeLinejoin="round"
+        />
+        <line x1="504" y1="600" x2="482" y2="780" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
+        <line x1="540" y1="600" x2="540" y2="784" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
+        <line x1="576" y1="600" x2="598" y2="780" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
+      </g>
+    );
+  }
+
+  if (id === 'bottom-wide') {
+    return (
+      <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+        <path d="M464 595 L616 595 L642 912 L552 912 L540 706 L528 912 L438 912 Z" />
+        <line x1="468" y1="628" x2="612" y2="628" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
+      </g>
+    );
+  }
+
+  if (id === 'bottom-dress') {
+    return (
+      <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+        <rect x="478" y="405" width="24" height="100" rx="8" />
+        <rect x="578" y="405" width="24" height="100" rx="8" />
+        <path d="M466 495 L614 495 L666 792 C600 810, 480 810, 414 792 Z" />
+      </g>
+    );
+  }
+
+  if (id === 'bottom-overall') {
+    return (
+      <g>
+        <rect x="480" y="406" width="24" height="110" rx="8" fill={color} stroke={INK} strokeWidth="9" />
+        <rect x="576" y="406" width="24" height="110" rx="8" fill={color} stroke={INK} strokeWidth="9" />
+        <path
+          d="M472 505 L608 505 L622 908 L552 908 L540 715 L528 908 L458 908 Z"
+          fill={color}
+          stroke={INK}
+          strokeWidth="9"
+          strokeLinejoin="round"
+        />
+        <rect x="506" y="538" width="68" height="48" rx="10" fill={color} stroke={INK} strokeWidth="7" />
+        <circle cx="492" cy="516" r="7" fill="#f7cf78" stroke={INK} strokeWidth="5" />
+        <circle cx="588" cy="516" r="7" fill="#f7cf78" stroke={INK} strokeWidth="5" />
+      </g>
+    );
+  }
+
+  // bottom-pants (pantalon recto)
+  return (
+    <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+      <path d="M466 595 L614 595 L622 906 L552 906 L540 712 L528 906 L458 906 Z" />
+      <line x1="468" y1="628" x2="612" y2="628" stroke={INK} strokeOpacity="0.25" strokeWidth="6" />
+    </g>
+  );
+}
+
+function TopPlaceholder({ id, color }: { id: string; color: string }) {
+  const clipId = useId();
+  const baseBody =
+    'M452 406 C495 424, 585 424, 628 406 L678 552 L636 566 L618 492 L620 612 L460 612 L462 492 L444 566 L402 552 Z';
+
+  if (id === 'top-stripes') {
+    return (
+      <g>
+        <path d={baseBody} fill="#fffaf3" stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <clipPath id={clipId}>
+          <path d={baseBody} />
+        </clipPath>
+        <g clipPath={`url(#${clipId})`}>
+          {[432, 466, 500, 534, 568, 602].map((y) => (
+            <rect key={y} x="390" y={y} width="300" height="16" fill={color} />
+          ))}
+        </g>
+        <path d={baseBody} fill="none" stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+      </g>
+    );
+  }
+
+  if (id === 'top-cardigan') {
+    return (
+      <g>
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <path d="M510 412 L540 488 L570 412 Z" fill="#fffdf9" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <line x1="540" y1="488" x2="540" y2="612" stroke={INK} strokeWidth="8" />
+        <circle cx="526" cy="518" r="6" fill="#fffdf9" stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="554" r="6" fill="#fffdf9" stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="590" r="6" fill="#fffdf9" stroke={INK} strokeWidth="4" />
+      </g>
+    );
+  }
+
+  if (id === 'top-blouse') {
+    return (
+      <g>
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        {/* Cuello bobo blanco */}
+        <path
+          d="M506 404 C480 426, 488 462, 536 446 C588 462, 600 426, 574 404 Z"
+          fill="#fffdf9"
+          stroke={INK}
+          strokeWidth="8"
+          strokeLinejoin="round"
+        />
+      </g>
+    );
+  }
+
+  if (id === 'top-hoodie') {
+    return (
+      <g>
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        {/* Capucha + bolsillo canguro */}
+        <path d="M492 406 C508 446, 572 446, 588 406" fill="none" stroke={INK} strokeWidth="8" />
+        <line x1="522" y1="436" x2="522" y2="486" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
+        <line x1="558" y1="436" x2="558" y2="486" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
+        <path d="M494 548 L586 548 L596 594 L484 594 Z" fill={color} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+      </g>
+    );
+  }
+
+  // top-sweater (chaleco cuello alto)
+  return (
+    <g>
+      <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+      <rect x="502" y="378" width="76" height="44" rx="14" fill={color} stroke={INK} strokeWidth="9" />
+      <line x1="524" y1="384" x2="524" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
+      <line x1="540" y1="384" x2="540" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
+      <line x1="556" y1="384" x2="556" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
     </g>
   );
 }
 
 function EyesPlaceholder({ id }: { id: string }) {
-  const brows = (
-    <g stroke={INK} strokeWidth="10" strokeLinecap="round" fill="none">
-      <path d="M418 424 Q455 408 492 422" />
-      <path d="M588 422 Q625 408 662 424" />
-    </g>
-  );
-
   if (id === 'eyes-happy') {
     return (
-      <g>
-        {brows}
-        <path d="M425 480 Q456 446 488 480" fill="none" stroke={INK} strokeWidth="12" strokeLinecap="round" />
-        <path d="M592 480 Q624 446 655 480" fill="none" stroke={INK} strokeWidth="12" strokeLinecap="round" />
+      <g fill="none" stroke={INK} strokeWidth="8" strokeLinecap="round">
+        <path d="M474 248 Q492 228 510 248" />
+        <path d="M570 248 Q588 228 606 248" />
       </g>
     );
   }
-
   if (id === 'eyes-wink') {
     return (
       <g>
-        {brows}
-        <circle cx="456" cy="472" r="18" fill={INK} />
-        <circle cx="462" cy="465" r="6" fill="#ffffff" />
-        <path d="M592 478 Q624 448 655 478" fill="none" stroke={INK} strokeWidth="12" strokeLinecap="round" />
+        <circle cx="492" cy="244" r="10.5" fill={INK} />
+        <circle cx="488" cy="240" r="3" fill="#ffffff" />
+        <path d="M570 246 Q588 230 606 246" fill="none" stroke={INK} strokeWidth="8" strokeLinecap="round" />
       </g>
     );
   }
-
-  if (id === 'eyes-dreamy') {
+  if (id === 'eyes-sparkle') {
     return (
       <g>
-        {brows}
-        <path d="M425 470 Q456 492 488 470" fill="none" stroke={INK} strokeWidth="12" strokeLinecap="round" />
-        <path d="M592 470 Q624 492 655 470" fill="none" stroke={INK} strokeWidth="12" strokeLinecap="round" />
-        <line x1="422" y1="472" x2="410" y2="482" stroke={INK} strokeWidth="8" strokeLinecap="round" />
-        <line x1="658" y1="472" x2="670" y2="482" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+        <circle cx="492" cy="244" r="13" fill={INK} />
+        <circle cx="487" cy="239" r="4.5" fill="#ffffff" />
+        <circle cx="496" cy="249" r="2.5" fill="#ffffff" />
+        <circle cx="588" cy="244" r="13" fill={INK} />
+        <circle cx="583" cy="239" r="4.5" fill="#ffffff" />
+        <circle cx="592" cy="249" r="2.5" fill="#ffffff" />
       </g>
     );
   }
-
-  // Default: eyes-classic
   return (
     <g>
-      {brows}
-      <circle cx="456" cy="472" r="18" fill={INK} />
-      <circle cx="462" cy="465" r="6" fill="#ffffff" />
-      <circle cx="624" cy="472" r="18" fill={INK} />
-      <circle cx="630" cy="465" r="6" fill="#ffffff" />
+      <circle cx="492" cy="244" r="10.5" fill={INK} />
+      <circle cx="488" cy="240" r="3" fill="#ffffff" />
+      <circle cx="588" cy="244" r="10.5" fill={INK} />
+      <circle cx="584" cy="240" r="3" fill="#ffffff" />
     </g>
   );
 }
@@ -421,72 +557,48 @@ function EyesPlaceholder({ id }: { id: string }) {
 function MouthPlaceholder({ id }: { id: string }) {
   if (id === 'mouth-laugh') {
     return (
-      <path
-        d="M495 562 Q540 572 585 562 Q578 616 540 616 Q502 616 495 562 Z"
-        fill="#d66c65"
-        stroke={INK}
-        strokeWidth="10"
-        strokeLinejoin="round"
-      />
+      <path d="M512 292 Q540 330 568 292 Z" fill="#d96b52" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
     );
   }
-
-  if (id === 'mouth-calm') {
-    return (
-      <path d="M510 578 Q540 588 570 578" fill="none" stroke={INK} strokeWidth="10" strokeLinecap="round" />
-    );
-  }
-
   if (id === 'mouth-cat') {
     return (
-      <path
-        d="M500 572 Q520 595 540 574 Q560 595 580 572"
-        fill="none"
-        stroke={INK}
-        strokeWidth="10"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M516 296 Q528 310 540 296 Q552 310 564 296" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
     );
   }
-
-  // Default: mouth-smile
-  return (
-    <path d="M496 566 Q540 606 584 566" fill="none" stroke={INK} strokeWidth="11" strokeLinecap="round" />
-  );
+  if (id === 'mouth-calm') {
+    return <line x1="522" y1="300" x2="558" y2="300" stroke={INK} strokeWidth="7" strokeLinecap="round" />;
+  }
+  return <path d="M516 294 Q540 318 564 294" fill="none" stroke={INK} strokeWidth="7.5" strokeLinecap="round" />;
 }
 
 function HairFrontPlaceholder({ id, color }: { id: string; color: string }) {
-  if (id === 'hair-curly') {
-    return (
-      <g fill={color} stroke={INK} strokeWidth="12">
-        <circle cx="425" cy="310" r="62" />
-        <circle cx="510" cy="290" r="68" />
-        <circle cx="605" cy="296" r="64" />
-        <circle cx="670" cy="332" r="52" />
-      </g>
-    );
-  }
-
   if (id === 'hair-short') {
     return (
       <path
-        d="M350 405 C365 275, 445 218, 540 218 C635 218, 715 275, 730 405 C695 360, 650 342, 600 358 C570 330, 515 328, 480 356 C432 340, 385 360, 350 405 Z"
+        d="M428 214 C440 120, 640 120, 652 214 C622 184, 588 192, 560 176 C530 198, 492 182, 428 214 Z"
         fill={color}
         stroke={INK}
-        strokeWidth="12"
+        strokeWidth="9"
         strokeLinejoin="round"
       />
     );
   }
-
-  // Soft bangs for bob, wavy, buns
+  if (id === 'hair-curly') {
+    return (
+      <g fill={color} stroke={INK} strokeWidth="9">
+        <circle cx="464" cy="158" r="40" />
+        <circle cx="516" cy="146" r="42" />
+        <circle cx="570" cy="146" r="42" />
+        <circle cx="620" cy="160" r="38" />
+      </g>
+    );
+  }
   return (
     <path
-      d="M356 425 C358 275, 440 215, 540 215 C640 215, 722 275, 724 425 C685 375, 645 340, 588 332 C565 365, 540 376, 512 376 C476 376, 452 355, 438 335 C398 352, 376 382, 356 425 Z"
+      d="M424 226 C428 115, 652 115, 656 226 C622 198, 578 184, 540 166 C502 184, 458 198, 424 226 Z"
       fill={color}
       stroke={INK}
-      strokeWidth="12"
+      strokeWidth="9"
       strokeLinejoin="round"
     />
   );
@@ -495,14 +607,38 @@ function HairFrontPlaceholder({ id, color }: { id: string; color: string }) {
 function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'acc-none') return null;
 
+  if (id === 'acc-tote') {
+    return (
+      <g>
+        {/* Asa colgada al brazo derecho */}
+        <path d="M640 536 C648 484, 686 484, 694 544" fill="none" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+        {/* Bolsa tote */}
+        <path
+          d="M622 548 L718 548 L728 666 C728 676, 720 684, 710 684 L630 684 C620 684, 612 676, 612 666 Z"
+          fill="#fffdf9"
+          stroke={INK}
+          strokeWidth="8"
+          strokeLinejoin="round"
+        />
+        {/* Corazon / estampado en la tote */}
+        <path
+          d="M670 634 C652 620, 650 604, 662 602 C668 601, 670 608, 670 608 C670 608, 672 601, 678 602 C690 604, 688 620, 670 634 Z"
+          fill={color}
+          stroke={INK}
+          strokeWidth="5"
+        />
+      </g>
+    );
+  }
+
   if (id === 'acc-glasses') {
     return (
-      <g fill="#ffffff" fillOpacity="0.18" stroke={color} strokeWidth="11">
-        <circle cx="456" cy="472" r="62" />
-        <circle cx="624" cy="472" r="62" />
-        <path d="M518 472 Q540 460 562 472" fill="none" />
-        <line x1="394" y1="468" x2="364" y2="462" />
-        <line x1="686" y1="468" x2="716" y2="462" />
+      <g fill="none" stroke={color} strokeWidth="8">
+        <circle cx="490" cy="246" r="32" />
+        <circle cx="590" cy="246" r="32" />
+        <line x1="522" y1="246" x2="558" y2="246" />
+        <line x1="458" y1="242" x2="430" y2="236" />
+        <line x1="622" y1="242" x2="650" y2="236" />
       </g>
     );
   }
@@ -511,33 +647,35 @@ function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
     return (
       <g>
         <path
-          d="M350 302 C355 182, 510 135, 675 182 C755 206, 770 278, 712 314 C612 268, 450 264, 350 302 Z"
+          d="M424 156 C444 82, 646 82, 666 156 C614 140, 476 140, 424 156 Z"
           fill={color}
           stroke={INK}
-          strokeWidth="12"
+          strokeWidth="9"
           strokeLinejoin="round"
         />
-        <path d="M540 164 L548 126" stroke={INK} strokeWidth="12" strokeLinecap="round" />
-      </g>
-    );
-  }
-
-  if (id === 'acc-earrings') {
-    return (
-      <g fill={color} stroke={INK} strokeWidth="8">
-        <circle cx="346" cy="548" r="18" />
-        <circle cx="346" cy="548" r="6" fill="#fffdf9" stroke="none" />
-        <circle cx="734" cy="548" r="18" />
-        <circle cx="734" cy="548" r="6" fill="#fffdf9" stroke="none" />
+        <line x1="544" y1="100" x2="554" y2="82" stroke={INK} strokeWidth="8" strokeLinecap="round" />
       </g>
     );
   }
 
   if (id === 'acc-scarf') {
     return (
-      <g fill={color} stroke={INK} strokeWidth="11" strokeLinejoin="round">
-        <path d="M452 722 Q540 778 628 722 L640 780 Q540 830 440 780 Z" />
-        <path d="M575 776 L628 866 L565 882 L540 792 Z" />
+      <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
+        <rect x="486" y="384" width="108" height="44" rx="18" />
+        <path d="M558 416 L598 416 L608 518 L566 518 Z" />
+      </g>
+    );
+  }
+
+  if (id === 'acc-flower') {
+    return (
+      <g transform="translate(626 168)">
+        <circle cx="0" cy="-16" r="14" fill={color} stroke={INK} strokeWidth="6" />
+        <circle cx="15" cy="-5" r="14" fill={color} stroke={INK} strokeWidth="6" />
+        <circle cx="10" cy="14" r="14" fill={color} stroke={INK} strokeWidth="6" />
+        <circle cx="-10" cy="14" r="14" fill={color} stroke={INK} strokeWidth="6" />
+        <circle cx="-15" cy="-5" r="14" fill={color} stroke={INK} strokeWidth="6" />
+        <circle cx="0" cy="0" r="10" fill="#f7cf78" stroke={INK} strokeWidth="6" />
       </g>
     );
   }

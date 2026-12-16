@@ -7,7 +7,7 @@ Este documento define exactamente qué pedirle a Florencia para pasar del protot
 Todas las ilustraciones deben exportarse sobre el **mismo lienzo maestro**:
 - **Tamaño**: `1080 x 1080 px` (cuadrado, 72 o 144 dpi; si dibuja en Procreate o Illustrator, mantener exactamente el mismo artboard para todas las capas).
 - **Formato**: **PNG con fondo transparente** (ideal si tiene texturas de lápiz, acuarela o pincel orgánico) o **SVG** (ideal si es trazo vectorial limpio).
-- **Pose consistente**: dibujar una silueta base (cabeza, cuello, hombros/torso) fija en el centro del lienzo, y dibujar cada peinado, prenda, expresión y accesorio encima de esa misma silueta. Al exportar cada capa por separado, ocultar la silueta base.
+- **Pose consistente (cuerpo completo)**: dibujar una silueta base de **cuerpo completo** (cabeza, cuello, torso, brazos y piernas) fija en el centro del lienzo, y dibujar cada prenda (arriba, abajo, vestidos, calzado), peinado, expresión y accesorio encima de esa misma silueta. Al exportar cada capa por separado, ocultar la silueta base.
 - **Peinados largos**: exportar en dos capas separadas cuando el pelo pasa por detrás de los hombros y por delante de la frente: `pelo-nombre-back.png` y `pelo-nombre-front.png`.
 
 ## 2. Lista de insumos recomendados para el MVP (primera versión publicable)
@@ -16,13 +16,15 @@ Con este volumen ya se generan miles de combinaciones reales sin abrumar a Flore
 
 | Categoría | Cantidad MVP | Notas prácticas |
 | --- | --- | --- |
-| **Cuerpo base / tonos de piel** | 4 a 6 tonos | Misma silueta base (cabeza, orejas, cuello, hombros) en distintos tonos de piel. Opcional: 2 a 3 capas de mejillas (rubor, pecas). |
+| **Cuerpo completo base / tonos de piel** | 4 a 6 tonos | Misma silueta base de cuerpo completo (cabeza, torso, brazos y piernas en pose neutra) en distintos tonos de piel. Opcional: mejillas (rubor, pecas). |
+| **Parte superior (Arriba)** | 6 a 8 prendas | Chalecos, poleras rayadas, blusas, cardigans, polerones o chaquetas livianas (foco principal). |
+| **Parte inferior / Vestidos (Abajo)** | 6 a 8 prendas | Pantalones rectos, jeans anchos, faldas, vestidos con tirantes o jardineras que calcen sobre la silueta base. |
+| **Calzado** | 4 a 6 pares | Mary Janes con calcetines, zapatillas, botines, mocasines. |
+| **Accesorios** | 6 a 10 | Cartera tote, lentes, boina, bufanda, aros, pinches, taza de café/té, libreta de agenda, flor en el pelo. |
+| **Peinados** | 6 a 8 estilos | Corto, bob, largo liso, ondulado, rizos, tomates, trenzas, cola. Cada estilo en 3 a 5 colores (o línea + relleno separado). |
 | **Ojos y cejas** | 5 a 6 | Clásicos de Julieta, sonrientes, guiño, soñadores, curiosos. |
 | **Bocas / expresiones** | 5 a 6 | Sonrisa dulce, risa abierta, tranquila, pícara, pensativa. |
-| **Peinados** | 6 a 8 estilos | Corto, bob, largo liso, ondulado, rizos, tomates, trenzas, cola. Cada estilo en 3 a 5 colores (o línea + relleno separado). |
-| **Ropa (parte superior / vestidos)** | 6 a 8 prendas | Chaleco, polera rayada, blusa con cuello, jardinera, vestido, polerón, chaqueta liviana. |
-| **Accesorios** | 6 a 10 | Lentes, boina, pañuelo, aros, pinches, taza de café/té, lápiz/libreta de agenda, audífonos, flor en el pelo. |
-| **Fondos / marcos de diario** | 4 a 6 | Papel puntitos, cuadrícula de cuaderno, botánico, sol cálido, marco con stickers de agenda. |
+| **Fondos / escenarios** | 4 a 6 | Escritorio agenda, cafetería, parque, atardecer, ventana lluvia. |
 | **Identidad visual** | 1 kit | Paleta de colores oficial (hex), tipografía (o permiso para usar similar de Google Fonts), logo/firma de Florencia y `@usuario` para la marca de agua de la tarjeta `9:16`. |
 
 ## 3. Estrategia de color: dos caminos posibles

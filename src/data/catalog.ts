@@ -1,110 +1,144 @@
 import type {
   CatalogItem,
-  CategoryMeta,
   CharacterSelection,
   ColorOption,
+  LayerCategory,
   LookPreset,
 } from '../types/character';
 
+export const CATEGORY_META: { id: LayerCategory; label: string }[] = [
+  { id: 'top', label: 'Arriba' },
+  { id: 'bottom', label: 'Abajo' },
+  { id: 'shoes', label: 'Calzado' },
+  { id: 'accessory', label: 'Accesorios' },
+  { id: 'hair', label: 'Pelo' },
+  { id: 'eyes', label: 'Ojos' },
+  { id: 'mouth', label: 'Expresión' },
+  { id: 'skin', label: 'Piel' },
+  { id: 'background', label: 'Fondo' },
+];
+
 export const SKIN_PALETTE: ColorOption[] = [
-  { id: 'porcelana', label: 'Porcelana', hex: '#fde6d8' },
-  { id: 'durazno', label: 'Durazno', hex: '#f7cfb6' },
-  { id: 'miel', label: 'Miel', hex: '#e5b18a' },
-  { id: 'canela', label: 'Canela', hex: '#c88b62' },
-  { id: 'cacao', label: 'Cacao', hex: '#945b3c' },
-  { id: 'espresso', label: 'Espresso', hex: '#633a27' },
+  { id: 'porcelana', label: 'Porcelana', hex: '#fde7d8' },
+  { id: 'durazno', label: 'Durazno', hex: '#f7cfb5' },
+  { id: 'trigo', label: 'Trigo', hex: '#e7b590' },
+  { id: 'canela', label: 'Canela', hex: '#c88d67' },
+  { id: 'cacao', label: 'Cacao', hex: '#946144' },
+  { id: 'espresso', label: 'Espresso', hex: '#68412d' },
 ];
 
 export const HAIR_PALETTE: ColorOption[] = [
-  { id: 'azabache', label: 'Azabache', hex: '#2e2421' },
-  { id: 'castano', label: 'Castano', hex: '#624132' },
-  { id: 'avellana', label: 'Avellana', hex: '#946243' },
-  { id: 'cobrizo', label: 'Cobrizo', hex: '#c65d3b' },
-  { id: 'trigo', label: 'Trigo', hex: '#dfb469' },
-  { id: 'rosa', label: 'Rosa pastel', hex: '#e296a5' },
-  { id: 'lavanda', label: 'Lavanda', hex: '#9e8cc4' },
+  { id: 'tinta', label: 'Negro tinta', hex: '#2e2624' },
+  { id: 'castano', label: 'Castaño', hex: '#5f4030' },
+  { id: 'avellana', label: 'Avellana', hex: '#8b5e3c' },
+  { id: 'cobrizo', label: 'Cobrizo', hex: '#b65432' },
+  { id: 'miel', label: 'Rubio miel', hex: '#d8a657' },
+  { id: 'rosa', label: 'Rosa pastel', hex: '#e195a8' },
+  { id: 'lavanda', label: 'Lavanda', hex: '#9b8cc4' },
 ];
 
-export const OUTFIT_PALETTE: ColorOption[] = [
+export const TOP_PALETTE: ColorOption[] = [
   { id: 'terracota', label: 'Terracota', hex: '#d96b52' },
   { id: 'salvia', label: 'Salvia', hex: '#88a487' },
   { id: 'mostaza', label: 'Mostaza', hex: '#e2b14d' },
-  { id: 'cielo', label: 'Cielo', hex: '#7ea8c4' },
-  { id: 'ciruela', label: 'Ciruela', hex: '#8f5f7a' },
-  { id: 'crema', label: 'Crema', hex: '#efe5d5' },
-  { id: 'tinta', label: 'Tinta', hex: '#383230' },
+  { id: 'crema', label: 'Crema', hex: '#f5ede0' },
+  { id: 'rosa-diario', label: 'Rosa diario', hex: '#de8798' },
+  { id: 'denim', label: 'Azul denim', hex: '#6a89a7' },
+  { id: 'grafito', label: 'Grafito', hex: '#433c39' },
+];
+
+export const BOTTOM_PALETTE: ColorOption[] = [
+  { id: 'denim', label: 'Denim', hex: '#5c7c9d' },
+  { id: 'arena', label: 'Arena', hex: '#d9c5a9' },
+  { id: 'oliva', label: 'Oliva', hex: '#71876b' },
+  { id: 'terracota', label: 'Terracota', hex: '#c7644f' },
+  { id: 'cuadros', label: 'Burdeo', hex: '#8f4a53' },
+  { id: 'grafito', label: 'Grafito', hex: '#3e3836' },
+];
+
+export const SHOES_PALETTE: ColorOption[] = [
+  { id: 'charol', label: 'Negro charol', hex: '#382e2b' },
+  { id: 'rojo', label: 'Rojo frutilla', hex: '#c94c4c' },
+  { id: 'crema', label: 'Crema', hex: '#f5efe4' },
+  { id: 'cuero', label: 'Cuero miel', hex: '#a4643f' },
+  { id: 'salvia', label: 'Salvia', hex: '#739173' },
 ];
 
 export const BACKGROUND_PALETTE: ColorOption[] = [
-  { id: 'papel', label: 'Papel calido', hex: '#f8efe2' },
-  { id: 'rubor', label: 'Rubor', hex: '#fae1dc' },
-  { id: 'menta', label: 'Menta suave', hex: '#e3efe4' },
-  { id: 'limon', label: 'Mantequilla', hex: '#fbf1cf' },
-  { id: 'celeste', label: 'Celeste', hex: '#dfedf6' },
-  { id: 'lila', label: 'Lila', hex: '#ece5f7' },
+  { id: 'papel', label: 'Papel agenda', hex: '#f8efe2' },
+  { id: 'rubor', label: 'Rubor suave', hex: '#fbe4df' },
+  { id: 'menta', label: 'Menta diario', hex: '#e4f0e7' },
+  { id: 'cielo', label: 'Cielo claro', hex: '#e3eef8' },
+  { id: 'lavanda-suave', label: 'Lavanda', hex: '#eee8f8' },
+  { id: 'sol', label: 'Sol tibio', hex: '#fcf1d6' },
 ];
 
 export const ACCESSORY_PALETTE: ColorOption[] = [
-  { id: 'dorado', label: 'Dorado', hex: '#d8a24a' },
-  { id: 'terracota', label: 'Terracota', hex: '#c95c44' },
-  { id: 'salvia', label: 'Salvia', hex: '#6f8f6e' },
-  { id: 'tinta', label: 'Tinta', hex: '#332925' },
-  { id: 'rosa', label: 'Rosa', hex: '#de8798' },
-];
-
-export const CATEGORIES: CategoryMeta[] = [
-  { id: 'hair', label: 'Pelo', supportsColor: true, palette: HAIR_PALETTE },
-  { id: 'eyes', label: 'Ojos', supportsColor: false },
-  { id: 'mouth', label: 'Expresion', supportsColor: false },
-  { id: 'skin', label: 'Piel', supportsColor: true, palette: SKIN_PALETTE },
-  { id: 'outfit', label: 'Ropa', supportsColor: true, palette: OUTFIT_PALETTE },
-  { id: 'accessory', label: 'Accesorios', supportsColor: true, palette: ACCESSORY_PALETTE },
-  { id: 'background', label: 'Fondo', supportsColor: true, palette: BACKGROUND_PALETTE },
+  { id: 'dorado', label: 'Dorado', hex: '#d39f42' },
+  { id: 'terracota', label: 'Terracota', hex: '#d96b52' },
+  { id: 'salvia', label: 'Salvia', hex: '#6f9271' },
+  { id: 'tinta', label: 'Tinta', hex: '#3a302d' },
+  { id: 'rosa', label: 'Rosa', hex: '#df8aa0' },
 ];
 
 export const CATALOG_ITEMS: CatalogItem[] = [
-  // Pelo
-  { id: 'hair-bob', label: 'Melena bob', category: 'hair' },
-  { id: 'hair-wavy', label: 'Largo ondulado', category: 'hair' },
-  { id: 'hair-buns', label: 'Dos tomates', category: 'hair' },
-  { id: 'hair-curly', label: 'Rizos volumen', category: 'hair' },
-  { id: 'hair-short', label: 'Corto chasquilla', category: 'hair' },
+  // Arriba (Tops)
+  { id: 'top-sweater', category: 'top', label: 'Chaleco cuello alto' },
+  { id: 'top-stripes', category: 'top', label: 'Polera rayas' },
+  { id: 'top-cardigan', category: 'top', label: 'Cardigan botones' },
+  { id: 'top-blouse', category: 'top', label: 'Blusa cuello bobo' },
+  { id: 'top-hoodie', category: 'top', label: 'Polerón cozy' },
 
-  // Ojos
-  { id: 'eyes-classic', label: 'Clasicos', category: 'eyes' },
-  { id: 'eyes-happy', label: 'Sonrientes', category: 'eyes' },
-  { id: 'eyes-wink', label: 'Guino', category: 'eyes' },
-  { id: 'eyes-dreamy', label: 'Sonadores', category: 'eyes' },
+  // Abajo (Bottoms / Vestidos)
+  { id: 'bottom-pants', category: 'bottom', label: 'Pantalón recto' },
+  { id: 'bottom-skirt', category: 'bottom', label: 'Falda plisada' },
+  { id: 'bottom-wide', category: 'bottom', label: 'Jeans anchos' },
+  { id: 'bottom-dress', category: 'bottom', label: 'Vestido tirantes' },
+  { id: 'bottom-overall', category: 'bottom', label: 'Jardinera' },
 
-  // Expresion / boca
-  { id: 'mouth-smile', label: 'Sonrisa dulce', category: 'mouth' },
-  { id: 'mouth-laugh', label: 'Risa abierta', category: 'mouth' },
-  { id: 'mouth-calm', label: 'Tranquila', category: 'mouth' },
-  { id: 'mouth-cat', label: 'Picara', category: 'mouth' },
-
-  // Piel / mejillas
-  { id: 'skin-soft', label: 'Rubor suave', category: 'skin' },
-  { id: 'skin-freckles', label: 'Con pecas', category: 'skin' },
-  { id: 'skin-hearts', label: 'Mejillas rosadas', category: 'skin' },
-
-  // Ropa
-  { id: 'outfit-sweater', label: 'Chaleco cuello alto', category: 'outfit' },
-  { id: 'outfit-stripes', label: 'Polera rayas', category: 'outfit' },
-  { id: 'outfit-overall', label: 'Jardinera', category: 'outfit' },
-  { id: 'outfit-collar', label: 'Blusa cuello', category: 'outfit' },
+  // Calzado
+  { id: 'shoes-maryjane', category: 'shoes', label: 'Mary Janes' },
+  { id: 'shoes-sneakers', category: 'shoes', label: 'Zapatillas' },
+  { id: 'shoes-boots', category: 'shoes', label: 'Botines' },
+  { id: 'shoes-loafers', category: 'shoes', label: 'Mocasines' },
 
   // Accesorios
-  { id: 'acc-none', label: 'Sin accesorio', category: 'accessory', noneOption: true },
-  { id: 'acc-glasses', label: 'Lentes redondos', category: 'accessory' },
-  { id: 'acc-beret', label: 'Boina ilustradora', category: 'accessory' },
-  { id: 'acc-earrings', label: 'Aros flor', category: 'accessory' },
-  { id: 'acc-scarf', label: 'Panuelo cuello', category: 'accessory' },
+  { id: 'acc-none', category: 'accessory', label: 'Sin accesorio' },
+  { id: 'acc-tote', category: 'accessory', label: 'Cartera tote' },
+  { id: 'acc-glasses', category: 'accessory', label: 'Lentes redondos' },
+  { id: 'acc-beret', category: 'accessory', label: 'Boina ilustradora' },
+  { id: 'acc-scarf', category: 'accessory', label: 'Bufanda tejida' },
+  { id: 'acc-flower', category: 'accessory', label: 'Flor en el pelo' },
+
+  // Pelo
+  { id: 'hair-bob', category: 'hair', label: 'Melena bob' },
+  { id: 'hair-long', category: 'hair', label: 'Largo ondulado' },
+  { id: 'hair-buns', category: 'hair', label: 'Dos tomates' },
+  { id: 'hair-curly', category: 'hair', label: 'Rizos volumen' },
+  { id: 'hair-short', category: 'hair', label: 'Corto chasquilla' },
+
+  // Ojos
+  { id: 'eyes-classic', category: 'eyes', label: 'Clásicos Julieta' },
+  { id: 'eyes-happy', category: 'eyes', label: 'Sonriendo' },
+  { id: 'eyes-wink', category: 'eyes', label: 'Guiño' },
+  { id: 'eyes-sparkle', category: 'eyes', label: 'Brillantes' },
+
+  // Boca / Expresión
+  { id: 'mouth-smile', category: 'mouth', label: 'Sonrisa suave' },
+  { id: 'mouth-laugh', category: 'mouth', label: 'Risa abierta' },
+  { id: 'mouth-cat', category: 'mouth', label: 'Tierna' },
+  { id: 'mouth-calm', category: 'mouth', label: 'Tranquila' },
+
+  // Piel / Detalles rostro
+  { id: 'skin-soft', category: 'skin', label: 'Rubor suave' },
+  { id: 'skin-freckles', category: 'skin', label: 'Pecas + rubor' },
+  { id: 'skin-hearts', category: 'skin', label: 'Corazoncito' },
 
   // Fondos
-  { id: 'bg-dots', label: 'Agenda puntitos', category: 'background' },
-  { id: 'bg-grid', label: 'Cuaderno cuadricula', category: 'background' },
-  { id: 'bg-sun', label: 'Sol calido', category: 'background' },
-  { id: 'bg-botanical', label: 'Hojitas diario', category: 'background' },
+  { id: 'bg-dots', category: 'background', label: 'Puntitos agenda' },
+  { id: 'bg-grid', category: 'background', label: 'Cuaderno grilla' },
+  { id: 'bg-sun', category: 'background', label: 'Aureola solar' },
+  { id: 'bg-stars', category: 'background', label: 'Estrellitas' },
 ];
 
 export const MOOD_PHRASES: string[] = [
@@ -120,20 +154,24 @@ export const DEFAULT_SELECTION: CharacterSelection = {
   name: 'Mi Julieta',
   mood: MOOD_PHRASES[0],
   items: {
-    background: 'bg-dots',
-    skin: 'skin-freckles',
+    top: 'top-sweater',
+    bottom: 'bottom-skirt',
+    shoes: 'shoes-maryjane',
+    accessory: 'acc-tote',
     hair: 'hair-bob',
     eyes: 'eyes-classic',
     mouth: 'mouth-smile',
-    outfit: 'outfit-sweater',
-    accessory: 'acc-glasses',
+    skin: 'skin-freckles',
+    background: 'bg-dots',
   },
   colors: {
     background: BACKGROUND_PALETTE[0].hex,
     skin: SKIN_PALETTE[1].hex,
     hair: HAIR_PALETTE[1].hex,
-    outfit: OUTFIT_PALETTE[0].hex,
-    accessory: ACCESSORY_PALETTE[0].hex,
+    top: TOP_PALETTE[0].hex,
+    bottom: BOTTOM_PALETTE[0].hex,
+    shoes: SHOES_PALETTE[0].hex,
+    accessory: ACCESSORY_PALETTE[1].hex,
   },
 };
 
@@ -141,49 +179,57 @@ export const LOOK_PRESETS: LookPreset[] = [
   {
     id: 'preset-cafe',
     label: 'Mañana de café',
-    tagline: 'Agenda abierta y chaleco tibio',
+    tagline: 'Chaleco tibio, falda y tote',
     selection: {
-      name: 'Julieta Café',
+      name: 'Mañana de café',
       mood: 'Modo café y agenda',
       items: {
-        background: 'bg-dots',
-        skin: 'skin-freckles',
+        top: 'top-sweater',
+        bottom: 'bottom-skirt',
+        shoes: 'shoes-maryjane',
+        accessory: 'acc-tote',
         hair: 'hair-bob',
         eyes: 'eyes-classic',
         mouth: 'mouth-smile',
-        outfit: 'outfit-sweater',
-        accessory: 'acc-glasses',
+        skin: 'skin-freckles',
+        background: 'bg-dots',
       },
       colors: {
         background: BACKGROUND_PALETTE[0].hex,
         skin: SKIN_PALETTE[1].hex,
         hair: HAIR_PALETTE[1].hex,
-        outfit: OUTFIT_PALETTE[0].hex,
-        accessory: ACCESSORY_PALETTE[0].hex,
+        top: TOP_PALETTE[0].hex,
+        bottom: BOTTOM_PALETTE[1].hex,
+        shoes: SHOES_PALETTE[3].hex,
+        accessory: ACCESSORY_PALETTE[1].hex,
       },
     },
   },
   {
     id: 'preset-diario',
     label: 'Tarde de diario',
-    tagline: 'Boina ilustradora y cuaderno',
+    tagline: 'Polera rayas, jeans y boina',
     selection: {
-      name: 'Julieta Taller',
-      mood: 'Creando bonito',
+      name: 'Tarde de diario',
+      mood: 'Tarde de diario y calma',
       items: {
-        background: 'bg-grid',
-        skin: 'skin-hearts',
-        hair: 'hair-wavy',
-        eyes: 'eyes-wink',
-        mouth: 'mouth-cat',
-        outfit: 'outfit-stripes',
+        top: 'top-stripes',
+        bottom: 'bottom-wide',
+        shoes: 'shoes-loafers',
         accessory: 'acc-beret',
+        hair: 'hair-long',
+        eyes: 'eyes-happy',
+        mouth: 'mouth-cat',
+        skin: 'skin-soft',
+        background: 'bg-grid',
       },
       colors: {
         background: BACKGROUND_PALETTE[1].hex,
         skin: SKIN_PALETTE[0].hex,
         hair: HAIR_PALETTE[3].hex,
-        outfit: OUTFIT_PALETTE[6].hex,
+        top: TOP_PALETTE[4].hex,
+        bottom: BOTTOM_PALETTE[0].hex,
+        shoes: SHOES_PALETTE[1].hex,
         accessory: ACCESSORY_PALETTE[1].hex,
       },
     },
@@ -191,49 +237,57 @@ export const LOOK_PRESETS: LookPreset[] = [
   {
     id: 'preset-botanico',
     label: 'Paseo botánico',
-    tagline: 'Jardinera salvia y sol suave',
+    tagline: 'Jardinera salvia y zapatillas',
     selection: {
-      name: 'Julieta Jardín',
+      name: 'Paseo botánico',
       mood: 'Paseo entre hojitas',
       items: {
-        background: 'bg-botanical',
-        skin: 'skin-soft',
-        hair: 'hair-curly',
-        eyes: 'eyes-happy',
+        top: 'top-blouse',
+        bottom: 'bottom-overall',
+        shoes: 'shoes-sneakers',
+        accessory: 'acc-flower',
+        hair: 'hair-buns',
+        eyes: 'eyes-sparkle',
         mouth: 'mouth-laugh',
-        outfit: 'outfit-overall',
-        accessory: 'acc-earrings',
+        skin: 'skin-hearts',
+        background: 'bg-sun',
       },
       colors: {
         background: BACKGROUND_PALETTE[2].hex,
-        skin: SKIN_PALETTE[3].hex,
+        skin: SKIN_PALETTE[2].hex,
         hair: HAIR_PALETTE[0].hex,
-        outfit: OUTFIT_PALETTE[1].hex,
-        accessory: ACCESSORY_PALETTE[0].hex,
+        top: TOP_PALETTE[3].hex,
+        bottom: BOTTOM_PALETTE[2].hex,
+        shoes: SHOES_PALETTE[2].hex,
+        accessory: ACCESSORY_PALETTE[4].hex,
       },
     },
   },
   {
     id: 'preset-lluvia',
     label: 'Lluvia y té',
-    tagline: 'Pañuelo suave y tarde tranquila',
+    tagline: 'Cardigan, botines y bufanda',
     selection: {
-      name: 'Julieta Pausa',
+      name: 'Lluvia y té',
       mood: 'Día de pausa y té',
       items: {
-        background: 'bg-sun',
-        skin: 'skin-soft',
-        hair: 'hair-buns',
-        eyes: 'eyes-dreamy',
-        mouth: 'mouth-calm',
-        outfit: 'outfit-collar',
+        top: 'top-cardigan',
+        bottom: 'bottom-pants',
+        shoes: 'shoes-boots',
         accessory: 'acc-scarf',
+        hair: 'hair-curly',
+        eyes: 'eyes-wink',
+        mouth: 'mouth-calm',
+        skin: 'skin-freckles',
+        background: 'bg-stars',
       },
       colors: {
-        background: BACKGROUND_PALETTE[4].hex,
-        skin: SKIN_PALETTE[2].hex,
-        hair: HAIR_PALETTE[6].hex,
-        outfit: OUTFIT_PALETTE[4].hex,
+        background: BACKGROUND_PALETTE[3].hex,
+        skin: SKIN_PALETTE[3].hex,
+        hair: HAIR_PALETTE[2].hex,
+        top: TOP_PALETTE[2].hex,
+        bottom: BOTTOM_PALETTE[5].hex,
+        shoes: SHOES_PALETTE[0].hex,
         accessory: ACCESSORY_PALETTE[2].hex,
       },
     },

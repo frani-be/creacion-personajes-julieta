@@ -1,4 +1,4 @@
-import { CATEGORIES } from '../data/catalog';
+import { CATEGORY_META } from '../data/catalog';
 import type { LayerCategory } from '../types/character';
 
 interface CategoryTabsProps {
@@ -11,9 +11,9 @@ export function CategoryTabs({ active, onSelect }: CategoryTabsProps) {
     <div
       className="flex gap-2 overflow-x-auto pb-1"
       role="tablist"
-      aria-label="Categorias de personalizacion"
+      aria-label="Categorías de personalización"
     >
-      {CATEGORIES.map((cat) => {
+      {CATEGORY_META.map((cat) => {
         const isActive = cat.id === active;
         return (
           <button

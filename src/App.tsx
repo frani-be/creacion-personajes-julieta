@@ -134,14 +134,14 @@ export function App() {
               ) : (
                 <CharacterSvg ref={svgRef} selection={selection} className="block h-auto w-full" />
               )}
-              {selection.mood && (
-                <div className="pointer-events-none absolute right-3 bottom-3 left-3 flex justify-center">
-                  <span className="rounded-full border border-[#e7dac8] bg-[#fffdf9]/90 px-3.5 py-1 font-display text-xs italic text-[#5b463d] shadow-xs backdrop-blur-xs">
-                    &ldquo;{selection.mood}&rdquo;
-                  </span>
-                </div>
-              )}
             </div>
+            {selection.mood && (
+              <div className="flex justify-center">
+                <span className="rounded-full border border-[#e7dac8] bg-[#fbf7f1] px-3.5 py-1 font-display text-xs italic text-[#5b463d]">
+                  &ldquo;{selection.mood}&rdquo;
+                </span>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">

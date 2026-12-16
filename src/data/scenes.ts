@@ -1,8 +1,10 @@
 import {
   ACCESSORY_PALETTE,
+  BOTTOM_PALETTE,
   HAIR_PALETTE,
-  OUTFIT_PALETTE,
+  SHOES_PALETTE,
   SKIN_PALETTE,
+  TOP_PALETTE,
 } from './catalog';
 import type { CharacterSelection, ScenarioOption, SceneTemplate } from '../types/character';
 
@@ -15,17 +17,17 @@ export const SCENE_TEMPLATES: SceneTemplate[] = [
   {
     id: 'amigos',
     label: 'Foto de amigos',
-    description: 'Tú, Julieta y sus amigos del universo',
+    description: 'Tú, Julieta y sus amigos de cuerpo completo',
   },
   {
     id: 'cafe-julieta',
     label: 'Tarde con Julieta',
-    description: 'Mesa de diario, café y buena charla',
+    description: 'Look del día, café y agenda',
   },
   {
     id: 'solo',
-    label: 'Retrato solo',
-    description: 'Tu personaje protagonista en el escenario',
+    label: 'Look completo solo',
+    description: 'Tu outfit completo protagonista en el escenario',
   },
 ];
 
@@ -62,67 +64,80 @@ export const SCENARIOS: ScenarioOption[] = [
   },
 ];
 
-/** Personaje base de Julieta (placeholder reemplazable por su ilustración oficial) */
+/** Julieta (placeholder reemplazable por ilustracion oficial de Florencia) */
 export const JULIETA_CHARACTER: CharacterSelection = {
   name: 'Julieta',
   mood: 'Modo café y agenda',
   items: {
-    background: 'bg-dots',
-    skin: 'skin-freckles',
+    top: 'top-stripes',
+    bottom: 'bottom-skirt',
+    shoes: 'shoes-maryjane',
+    accessory: 'acc-beret',
     hair: 'hair-bob',
     eyes: 'eyes-happy',
     mouth: 'mouth-smile',
-    outfit: 'outfit-stripes',
-    accessory: 'acc-beret',
+    skin: 'skin-freckles',
+    background: 'bg-dots',
   },
   colors: {
     background: 'transparent',
     skin: SKIN_PALETTE[1].hex,
     hair: HAIR_PALETTE[3].hex,
-    outfit: OUTFIT_PALETTE[0].hex,
+    top: TOP_PALETTE[0].hex,
+    bottom: BOTTOM_PALETTE[0].hex,
+    shoes: SHOES_PALETTE[1].hex,
     accessory: ACCESSORY_PALETTE[1].hex,
   },
 };
 
-/** Amigos del ecosistema Julieta para la foto grupal */
+/** Amiga 1 del universo (placeholder) */
 export const FRIEND_ONE_CHARACTER: CharacterSelection = {
   name: 'Sofi',
   mood: 'Creando bonito',
   items: {
-    background: 'bg-dots',
-    skin: 'skin-soft',
+    top: 'top-blouse',
+    bottom: 'bottom-overall',
+    shoes: 'shoes-sneakers',
+    accessory: 'acc-glasses',
     hair: 'hair-curly',
     eyes: 'eyes-classic',
     mouth: 'mouth-laugh',
-    outfit: 'outfit-overall',
-    accessory: 'acc-glasses',
+    skin: 'skin-soft',
+    background: 'bg-dots',
   },
   colors: {
     background: 'transparent',
     skin: SKIN_PALETTE[4].hex,
     hair: HAIR_PALETTE[0].hex,
-    outfit: OUTFIT_PALETTE[1].hex,
+    top: TOP_PALETTE[3].hex,
+    bottom: BOTTOM_PALETTE[2].hex,
+    shoes: SHOES_PALETTE[2].hex,
     accessory: ACCESSORY_PALETTE[0].hex,
   },
 };
 
+/** Amigo 2 del universo (placeholder) */
 export const FRIEND_TWO_CHARACTER: CharacterSelection = {
   name: 'Mateo',
   mood: 'Día de pausa y té',
   items: {
-    background: 'bg-dots',
-    skin: 'skin-hearts',
+    top: 'top-hoodie',
+    bottom: 'bottom-pants',
+    shoes: 'shoes-boots',
+    accessory: 'acc-scarf',
     hair: 'hair-short',
     eyes: 'eyes-wink',
     mouth: 'mouth-cat',
-    outfit: 'outfit-sweater',
-    accessory: 'acc-scarf',
+    skin: 'skin-hearts',
+    background: 'bg-dots',
   },
   colors: {
     background: 'transparent',
     skin: SKIN_PALETTE[2].hex,
     hair: HAIR_PALETTE[1].hex,
-    outfit: OUTFIT_PALETTE[2].hex,
+    top: TOP_PALETTE[2].hex,
+    bottom: BOTTOM_PALETTE[5].hex,
+    shoes: SHOES_PALETTE[3].hex,
     accessory: ACCESSORY_PALETTE[2].hex,
   },
 };
