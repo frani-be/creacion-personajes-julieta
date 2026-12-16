@@ -12,9 +12,9 @@ export function PresetBar({ onApplyPreset }: PresetBarProps) {
       <div className="flex items-center justify-between">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
           <Sparkles className="h-3.5 w-3.5 text-[#d96b52]" />
-          Looks del día
+          Curaduría del día
         </p>
-        <span className="text-xs text-[#8a786e]">Toca para inspirarte</span>
+        <span className="text-xs text-[#8a786e]">Looks editados para inspirarte</span>
       </div>
       <div className="flex gap-2.5 overflow-x-auto pb-1">
         {LOOK_PRESETS.map((preset) => (

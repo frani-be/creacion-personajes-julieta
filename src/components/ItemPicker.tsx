@@ -73,7 +73,7 @@ export function ItemPicker({
 
       <div>
         <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
-          Opciones de {categoryLabel}
+          Selección de {categoryLabel}
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {items.map((item) => {

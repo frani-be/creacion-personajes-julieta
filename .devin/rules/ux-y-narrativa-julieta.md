@@ -9,7 +9,8 @@ alwaysApply: true
 
 - El juego debe sentirse como **una página ilustrada de las agendas y diarios de Florencia Olivos**, no como un formulario técnico ni un configurador frío.
 - Usar tipografía editorial en títulos (`Fraunces` o la tipografía oficial que entregue Florencia) combinada con sans-serif legible en controles (`DM Sans`), sobre fondos de papel cálido y trazos suaves en tinta oscura (nunca negro puro `#000000`).
-- El copy debe ser cálido, cercano, breve y en español natural (ejemplo: "Arma tu personaje", "Sorpréndeme", "Guardar en mi álbum").
+- El copy combina la estética cozy e ilustrada del Universo Julieta con una voz editorial de moda chilena (referente: **Cranberry Chic Magazine**): usar `Tops`, `Bottoms`, `Zapatos`, `Accesorios`, `Hair`, `Glow`, `Styling & Closet`, `Curaduría del día`, `Mix & Match`, `Editorial & Fotos`.
+- En escenas grupales y fotos finales, **Julieta lleva siempre pelo negro** como rasgo reconocible del personaje.
 - **Nunca usar guion largo (`—`)** en ningún texto de interfaz, documentación ni copy del proyecto; usar comas, puntos o dos puntos.
 
 ## 2. Ergonomía y usabilidad (mobile-first)

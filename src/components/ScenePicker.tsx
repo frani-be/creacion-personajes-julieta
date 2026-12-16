@@ -21,7 +21,7 @@ export function ScenePicker({
     <div className="space-y-6">
       <div>
         <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
-          Tipo de foto / escena
+          Encuadre editorial
         </p>
         <div className="grid grid-cols-2 gap-3">
           {SCENE_TEMPLATES.map((tpl) => {

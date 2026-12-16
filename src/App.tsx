@@ -85,10 +85,10 @@ export function App() {
           <div>
             <p className="inline-flex items-center gap-1.5 rounded-full border border-[#eadcc9] bg-[#fffdf9] px-3 py-1 text-xs font-medium text-[#8a5d4b]">
               <Sparkles className="h-3.5 w-3.5 text-[#d96b52]" />
-              Universo Julieta · Florencia Olivos
+              Universo Julieta · Lookbook by Florencia Olivos
             </p>
             <h1 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#2f2622] sm:text-3xl">
-              Arma tu propio personaje
+              Crea tu look del día
             </h1>
           </div>
           <div className="inline-flex rounded-2xl border border-[#e9dfd2] bg-[#fffdf9] p-1 shadow-xs">
@@ -102,7 +102,7 @@ export function App() {
               }`}
             >
               <Palette className="h-3.5 w-3.5" />
-              1. Vestir personaje
+              1. Styling & Closet
             </button>
             <button
               type="button"
@@ -114,7 +114,7 @@ export function App() {
               }`}
             >
               <Camera className="h-3.5 w-3.5" />
-              2. Foto con Julieta y amigos
+              2. Editorial & Fotos
             </button>
           </div>
         </header>
@@ -182,7 +182,7 @@ export function App() {
                 className="inline-flex items-center gap-2 rounded-xl border border-[#e4cfc0] bg-[#fdf2ee] px-4 py-2.5 text-sm font-medium text-[#b54c35] transition hover:bg-[#fae4dc] cursor-pointer"
               >
                 <Shuffle className="h-4 w-4" />
-                Sorprendeme
+                Mix & Match
               </button>
             </div>
 
@@ -192,8 +192,8 @@ export function App() {
                 value={selection.name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={32}
-                placeholder="Nombre de tu personaje"
-                aria-label="Nombre de tu personaje"
+                placeholder="Nombra tu look..."
+                aria-label="Nombre de tu look"
                 className="min-w-0 flex-1 rounded-xl border border-[#e5d9ca] bg-[#fbf7f1] px-3.5 py-2.5 text-sm text-[#2f2622] outline-none focus:border-[#d96b52] focus:ring-2 focus:ring-[#d96b52]/20"
               />
               <button
@@ -202,13 +202,13 @@ export function App() {
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#e5d9ca] bg-[#fffdf9] px-3.5 py-2.5 text-sm font-medium text-[#3b2f29] transition hover:bg-[#f5ede2] cursor-pointer"
               >
                 <BookmarkPlus className="h-4 w-4" />
-                Guardar
+                Al closet
               </button>
             </div>
 
             <div>
               <p className="mb-2 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
-                Frase de tu diario
+                Tu mood editorial
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {MOOD_PHRASES.map((phrase) => {
@@ -237,7 +237,7 @@ export function App() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d96b52] to-[#c94e6b] px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:opacity-95 cursor-pointer"
             >
               <Share2 className="h-4 w-4" />
-              Compartir en RRSS (Historia IG)
+              Compartir mi look (Historia IG)
             </button>
 
             <div className="grid grid-cols-2 gap-2.5">
@@ -248,7 +248,7 @@ export function App() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d96b52] bg-[#fffdf9] px-4 py-2.5 text-sm font-semibold text-[#c5553c] transition hover:bg-[#fdf2ee] disabled:opacity-60 cursor-pointer"
               >
                 <Download className="h-4 w-4" />
-                PNG (1:1)
+                Look 1:1
               </button>
               <button
                 type="button"
@@ -257,7 +257,7 @@ export function App() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e5d9ca] bg-[#fbf7f1] px-4 py-2.5 text-sm font-semibold text-[#52433c] transition hover:bg-[#f2e8da] disabled:opacity-60 cursor-pointer"
               >
                 <Printer className="h-4 w-4" />
-                Postal (4:5)
+                Postal Print (4:5)
               </button>
             </div>
           </section>
