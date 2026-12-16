@@ -16,31 +16,31 @@ export const SCENE_TEMPLATES: SceneTemplate[] = [
   },
   {
     id: 'amigos',
-    label: 'Streetstyle con amigas',
-    description: 'Tú, Julieta y el crew de cuerpo completo',
+    label: 'Foto con amigas',
+    description: 'Tú, Julieta y sus amigas de cuerpo completo',
   },
   {
     id: 'cafe-julieta',
-    label: 'Coffee date con Julieta',
+    label: 'Tarde de café con Julieta',
     description: 'Look del día, café y agenda abierta',
   },
   {
     id: 'solo',
-    label: 'Portada Solo',
-    description: 'Tu outfit completo en modo editorial',
+    label: 'Portada en solitario',
+    description: 'Tu look completo en primer plano',
   },
 ];
 
 export const SCENARIOS: ScenarioOption[] = [
   {
     id: 'escritorio',
-    label: 'Estudio & Agenda',
+    label: 'Estudio y agenda',
     bgHex: '#f8efe2',
     accentHex: '#d96b52',
   },
   {
     id: 'cafeteria',
-    label: 'Café de especialidad',
+    label: 'Cafetería de barrio',
     bgHex: '#f6e4d2',
     accentHex: '#b86843',
   },
@@ -52,13 +52,13 @@ export const SCENARIOS: ScenarioOption[] = [
   },
   {
     id: 'atardecer',
-    label: 'Golden hour',
+    label: 'Hora dorada',
     bgHex: '#fae0d6',
     accentHex: '#d67874',
   },
   {
     id: 'lluvia',
-    label: 'Día de lluvia',
+    label: 'Ventana con lluvia',
     bgHex: '#dfe9f2',
     accentHex: '#6c8da8',
   },
@@ -67,7 +67,7 @@ export const SCENARIOS: ScenarioOption[] = [
 /** Julieta (pelo negro caracteristico, placeholder reemplazable por arte oficial de Florencia) */
 export const JULIETA_CHARACTER: CharacterSelection = {
   name: 'Julieta',
-  mood: 'Coffee run & agenda',
+  mood: 'Café y agenda abierta',
   items: {
     top: 'top-stripes',
     bottom: 'bottom-skirt',
@@ -93,7 +93,7 @@ export const JULIETA_CHARACTER: CharacterSelection = {
 /** Amiga 1 del universo (placeholder) */
 export const FRIEND_ONE_CHARACTER: CharacterSelection = {
   name: 'Sofi',
-  mood: 'Soft girl, full look',
+  mood: 'Look sin esfuerzo',
   items: {
     top: 'top-blouse',
     bottom: 'bottom-overall',
@@ -119,7 +119,7 @@ export const FRIEND_ONE_CHARACTER: CharacterSelection = {
 /** Amigo 2 del universo (placeholder) */
 export const FRIEND_TWO_CHARACTER: CharacterSelection = {
   name: 'Mateo',
-  mood: 'Streetstyle de tarde',
+  mood: 'Tarde de paseo',
   items: {
     top: 'top-hoodie',
     bottom: 'bottom-pants',
