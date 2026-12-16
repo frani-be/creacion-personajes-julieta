@@ -1,0 +1,52 @@
+export type LayerCategory =
+  | 'background'
+  | 'skin'
+  | 'hair'
+  | 'eyes'
+  | 'mouth'
+  | 'outfit'
+  | 'accessory';
+
+export interface ColorOption {
+  id: string;
+  label: string;
+  hex: string;
+}
+
+export interface CatalogItem {
+  id: string;
+  label: string;
+  category: LayerCategory;
+  /** Ruta a PNG/SVG transparente (1080x1080) en /assets/layers/... cuando se carguen ilustraciones reales */
+  assetUrl?: string;
+  /** Capa trasera opcional (por ejemplo, pelo largo detras del cuerpo) */
+  backAssetUrl?: string;
+  noneOption?: boolean;
+}
+
+export interface CategoryMeta {
+  id: LayerCategory;
+  label: string;
+  supportsColor: boolean;
+  palette?: ColorOption[];
+}
+
+export interface CharacterSelection {
+  name: string;
+  items: Record<LayerCategory, string>;
+  colors: {
+    background: string;
+    skin: string;
+    hair: string;
+    outfit: string;
+    accessory: string;
+  };
+}
+
+export interface SavedCharacter {
+  id: string;
+  createdAt: string;
+  selection: CharacterSelection;
+}
+
+export type ExportFormat = 'avatar' | 'story';

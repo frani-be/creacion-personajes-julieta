@@ -1,0 +1,190 @@
+import { useRef, useState } from 'react';
+import {
+  BookmarkPlus,
+  Download,
+  Redo2,
+  RotateCcw,
+  Shuffle,
+  Smartphone,
+  Sparkles,
+  Undo2,
+} from 'lucide-react';
+import { CategoryTabs } from './components/CategoryTabs';
+import { CharacterSvg } from './components/CharacterSvg';
+import { ItemPicker } from './components/ItemPicker';
+import { SavedGallery } from './components/SavedGallery';
+import { useCharacterStore } from './store/useCharacterStore';
+import type { ExportFormat } from './types/character';
+import { exportCharacterPng } from './utils/exportPng';
+
+export function App() {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
+
+  const {
+    selection,
+    activeCategory,
+    past,
+    future,
+    savedCharacters,
+    setActiveCategory,
+    setItem,
+    setColor,
+    setName,
+    randomize,
+    reset,
+    undo,
+    redo,
+    saveCurrent,
+    loadSaved,
+    deleteSaved,
+  } = useCharacterStore();
+
+  const handleExport = async (format: ExportFormat) => {
+    if (!svgRef.current || isExporting) return;
+    setIsExporting(true);
+    try {
+      await exportCharacterPng(
+        svgRef.current,
+        selection.name,
+        format,
+        selection.colors.background
+      );
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <header className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-[#eadcc9] bg-[#fffdf9] px-3 py-1 text-xs font-medium text-[#8a5d4b]">
+              <Sparkles className="h-3.5 w-3.5 text-[#d96b52]" />
+              Universo Julieta · Florencia Olivos
+            </p>
+            <h1 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#2f2622] sm:text-3xl">
+              Arma tu propio personaje
+            </h1>
+          </div>
+          <p className="text-sm text-[#6e5f57]">
+            Combina capas, colores y accesorios. Luego descarga tu retrato en PNG.
+          </p>
+        </header>
+
+        <main className="grid gap-6 lg:grid-cols-[minmax(0,440px)_1fr]">
+          {/* Columna izquierda: Lienzo y acciones */}
+          <section className="flex flex-col gap-4 rounded-3xl border border-[#e9dfd2] bg-[#fffdf9] p-4 shadow-xs sm:p-5">
+            <div className="overflow-hidden rounded-2xl border border-[#eadfce] bg-[#f8efe2] shadow-inner">
+              <CharacterSvg ref={svgRef} selection={selection} className="block h-auto w-full" />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={undo}
+                  disabled={past.length === 0}
+                  title="Deshacer"
+                  aria-label="Deshacer"
+                  className="rounded-xl border border-[#e9dfd2] bg-[#fbf7f1] p-2.5 text-[#3b2f29] transition hover:bg-[#f2e8da] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <Undo2 className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={redo}
+                  disabled={future.length === 0}
+                  title="Rehacer"
+                  aria-label="Rehacer"
+                  className="rounded-xl border border-[#e9dfd2] bg-[#fbf7f1] p-2.5 text-[#3b2f29] transition hover:bg-[#f2e8da] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <Redo2 className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={reset}
+                  title="Reiniciar"
+                  aria-label="Reiniciar"
+                  className="rounded-xl border border-[#e9dfd2] bg-[#fbf7f1] p-2.5 text-[#3b2f29] transition hover:bg-[#f2e8da] cursor-pointer"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={randomize}
+                className="inline-flex items-center gap-2 rounded-xl border border-[#e4cfc0] bg-[#fdf2ee] px-4 py-2.5 text-sm font-medium text-[#b54c35] transition hover:bg-[#fae4dc] cursor-pointer"
+              >
+                <Shuffle className="h-4 w-4" />
+                Sorprendeme
+              </button>
+            </div>
+
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={selection.name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={32}
+                placeholder="Nombre de tu personaje"
+                aria-label="Nombre de tu personaje"
+                className="min-w-0 flex-1 rounded-xl border border-[#e5d9ca] bg-[#fbf7f1] px-3.5 py-2.5 text-sm text-[#2f2622] outline-none focus:border-[#d96b52] focus:ring-2 focus:ring-[#d96b52]/20"
+              />
+              <button
+                type="button"
+                onClick={saveCurrent}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#e5d9ca] bg-[#fffdf9] px-3.5 py-2.5 text-sm font-medium text-[#3b2f29] transition hover:bg-[#f5ede2] cursor-pointer"
+              >
+                <BookmarkPlus className="h-4 w-4" />
+                Guardar
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                disabled={isExporting}
+                onClick={() => handleExport('avatar')}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d96b52] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#bc553d] disabled:opacity-60 cursor-pointer"
+              >
+                <Download className="h-4 w-4" />
+                Avatar PNG (1:1)
+              </button>
+              <button
+                type="button"
+                disabled={isExporting}
+                onClick={() => handleExport('story')}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d96b52] bg-[#fffdf9] px-4 py-3 text-sm font-semibold text-[#c5553c] transition hover:bg-[#fdf2ee] disabled:opacity-60 cursor-pointer"
+              >
+                <Smartphone className="h-4 w-4" />
+                Historia (9:16)
+              </button>
+            </div>
+          </section>
+
+          {/* Columna derecha: Selector de capas */}
+          <section className="flex flex-col gap-5 rounded-3xl border border-[#e9dfd2] bg-[#fffdf9] p-4 shadow-xs sm:p-6">
+            <CategoryTabs active={activeCategory} onSelect={setActiveCategory} />
+            <ItemPicker
+              category={activeCategory}
+              selection={selection}
+              onSelectItem={setItem}
+              onSelectColor={setColor}
+            />
+          </section>
+        </main>
+
+        <SavedGallery
+          characters={savedCharacters}
+          onLoad={loadSaved}
+          onDelete={deleteSaved}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default App;
