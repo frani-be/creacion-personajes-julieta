@@ -10,7 +10,13 @@ import {
   OUTFIT_PALETTE,
   SKIN_PALETTE,
 } from '../data/catalog';
-import type { CharacterSelection, LayerCategory, SavedCharacter } from '../types/character';
+import type {
+  CharacterSelection,
+  LayerCategory,
+  SavedCharacter,
+  ScenarioId,
+  SceneTemplateId,
+} from '../types/character';
 
 const STORAGE_KEY = 'julieta-personajes-gallery-v1';
 const MAX_HISTORY = 30;
@@ -50,10 +56,14 @@ function cloneSelection(sel: CharacterSelection): CharacterSelection {
 interface CharacterStore {
   selection: CharacterSelection;
   activeCategory: LayerCategory;
+  sceneTemplate: SceneTemplateId;
+  scenario: ScenarioId;
   past: CharacterSelection[];
   future: CharacterSelection[];
   savedCharacters: SavedCharacter[];
   setActiveCategory: (category: LayerCategory) => void;
+  setSceneTemplate: (template: SceneTemplateId) => void;
+  setScenario: (scenario: ScenarioId) => void;
   setItem: (category: LayerCategory, itemId: string) => void;
   setColor: (category: keyof CharacterSelection['colors'], hex: string) => void;
   setName: (name: string) => void;
@@ -71,11 +81,15 @@ interface CharacterStore {
 export const useCharacterStore = create<CharacterStore>((set, get) => ({
   selection: cloneSelection(DEFAULT_SELECTION),
   activeCategory: 'hair',
+  sceneTemplate: 'selfie-julieta',
+  scenario: 'escritorio',
   past: [],
   future: [],
   savedCharacters: loadGallery(),
 
   setActiveCategory: (category) => set({ activeCategory: category }),
+  setSceneTemplate: (sceneTemplate) => set({ sceneTemplate }),
+  setScenario: (scenario) => set({ scenario }),
 
   setItem: (category, itemId) =>
     set((state) => {

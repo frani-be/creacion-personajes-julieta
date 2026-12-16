@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react';
 import {
   BookmarkPlus,
+  Camera,
   Download,
+  Palette,
+  Printer,
   Redo2,
   RotateCcw,
   Share2,
   Shuffle,
-  Smartphone,
   Sparkles,
   Undo2,
 } from 'lucide-react';
@@ -15,24 +17,32 @@ import { CharacterSvg } from './components/CharacterSvg';
 import { ItemPicker } from './components/ItemPicker';
 import { PresetBar } from './components/PresetBar';
 import { SavedGallery } from './components/SavedGallery';
+import { ScenePicker } from './components/ScenePicker';
+import { SceneSvg } from './components/SceneSvg';
 import { ShareModal } from './components/ShareModal';
 import { MOOD_PHRASES } from './data/catalog';
+import { SCENARIOS } from './data/scenes';
 import { useCharacterStore } from './store/useCharacterStore';
 import type { ExportFormat } from './types/character';
 import { exportCharacterPng } from './utils/exportPng';
 
 export function App() {
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const [studioMode, setStudioMode] = useState<'dress' | 'scene'>('dress');
   const [isExporting, setIsExporting] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
 
   const {
     selection,
     activeCategory,
+    sceneTemplate,
+    scenario,
     past,
     future,
     savedCharacters,
     setActiveCategory,
+    setSceneTemplate,
+    setScenario,
     setItem,
     setColor,
     setName,
@@ -47,6 +57,11 @@ export function App() {
     deleteSaved,
   } = useCharacterStore();
 
+  const activeBackgroundHex =
+    studioMode === 'scene'
+      ? (SCENARIOS.find((s) => s.id === scenario)?.bgHex ?? selection.colors.background)
+      : selection.colors.background;
+
   const handleExport = async (format: ExportFormat) => {
     if (!svgRef.current || isExporting) return;
     setIsExporting(true);
@@ -56,7 +71,7 @@ export function App() {
         selection.name,
         selection.mood,
         format,
-        selection.colors.background
+        activeBackgroundHex
       );
     } finally {
       setIsExporting(false);
@@ -76,16 +91,49 @@ export function App() {
               Arma tu propio personaje
             </h1>
           </div>
-          <p className="text-sm text-[#6e5f57]">
-            Combina capas, colores y accesorios. Luego descarga tu retrato en PNG.
-          </p>
+          <div className="inline-flex rounded-2xl border border-[#e9dfd2] bg-[#fffdf9] p-1 shadow-xs">
+            <button
+              type="button"
+              onClick={() => setStudioMode('dress')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                studioMode === 'dress'
+                  ? 'bg-[#d96b52] text-white shadow-xs'
+                  : 'text-[#52433c] hover:bg-[#f6efe4]'
+              }`}
+            >
+              <Palette className="h-3.5 w-3.5" />
+              1. Vestir personaje
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioMode('scene')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                studioMode === 'scene'
+                  ? 'bg-[#d96b52] text-white shadow-xs'
+                  : 'text-[#52433c] hover:bg-[#f6efe4]'
+              }`}
+            >
+              <Camera className="h-3.5 w-3.5" />
+              2. Foto con Julieta y amigos
+            </button>
+          </div>
         </header>
 
         <main className="grid gap-6 lg:grid-cols-[minmax(0,440px)_1fr]">
           {/* Columna izquierda: Lienzo y acciones */}
           <section className="flex flex-col gap-4 rounded-3xl border border-[#e9dfd2] bg-[#fffdf9] p-4 shadow-xs sm:p-5">
             <div className="relative overflow-hidden rounded-2xl border border-[#eadfce] bg-[#f8efe2] shadow-inner">
-              <CharacterSvg ref={svgRef} selection={selection} className="block h-auto w-full" />
+              {studioMode === 'scene' ? (
+                <SceneSvg
+                  ref={svgRef}
+                  selection={selection}
+                  sceneTemplate={sceneTemplate}
+                  scenario={scenario}
+                  className="block h-auto w-full"
+                />
+              ) : (
+                <CharacterSvg ref={svgRef} selection={selection} className="block h-auto w-full" />
+              )}
               {selection.mood && (
                 <div className="pointer-events-none absolute right-3 bottom-3 left-3 flex justify-center">
                   <span className="rounded-full border border-[#e7dac8] bg-[#fffdf9]/90 px-3.5 py-1 font-display text-xs italic text-[#5b463d] shadow-xs backdrop-blur-xs">
@@ -200,31 +248,43 @@ export function App() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d96b52] bg-[#fffdf9] px-4 py-2.5 text-sm font-semibold text-[#c5553c] transition hover:bg-[#fdf2ee] disabled:opacity-60 cursor-pointer"
               >
                 <Download className="h-4 w-4" />
-                Avatar PNG (1:1)
+                PNG (1:1)
               </button>
               <button
                 type="button"
                 disabled={isExporting}
-                onClick={() => handleExport('story')}
+                onClick={() => handleExport('print')}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e5d9ca] bg-[#fbf7f1] px-4 py-2.5 text-sm font-semibold text-[#52433c] transition hover:bg-[#f2e8da] disabled:opacity-60 cursor-pointer"
               >
-                <Smartphone className="h-4 w-4" />
-                Historia (9:16)
+                <Printer className="h-4 w-4" />
+                Postal (4:5)
               </button>
             </div>
           </section>
 
-          {/* Columna derecha: Presets y selector de capas */}
+          {/* Columna derecha: Vestir o Armar escena */}
           <section className="flex flex-col gap-5 rounded-3xl border border-[#e9dfd2] bg-[#fffdf9] p-4 shadow-xs sm:p-6">
-            <PresetBar onApplyPreset={applyPreset} />
-            <hr className="border-[#efe6da]" />
-            <CategoryTabs active={activeCategory} onSelect={setActiveCategory} />
-            <ItemPicker
-              category={activeCategory}
-              selection={selection}
-              onSelectItem={setItem}
-              onSelectColor={setColor}
-            />
+            {studioMode === 'dress' ? (
+              <>
+                <PresetBar onApplyPreset={applyPreset} />
+                <hr className="border-[#efe6da]" />
+                <CategoryTabs active={activeCategory} onSelect={setActiveCategory} />
+                <ItemPicker
+                  category={activeCategory}
+                  selection={selection}
+                  onSelectItem={setItem}
+                  onSelectColor={setColor}
+                />
+              </>
+            ) : (
+              <ScenePicker
+                selection={selection}
+                sceneTemplate={sceneTemplate}
+                scenario={scenario}
+                onSelectTemplate={setSceneTemplate}
+                onSelectScenario={setScenario}
+              />
+            )}
           </section>
         </main>
 
@@ -241,7 +301,7 @@ export function App() {
         svgRef={svgRef}
         characterName={selection.name}
         moodPhrase={selection.mood}
-        backgroundHex={selection.colors.background}
+        backgroundHex={activeBackgroundHex}
       />
     </div>
   );

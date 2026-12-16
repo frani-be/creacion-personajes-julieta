@@ -44,8 +44,9 @@ export async function renderCharacterPng(
 
     const canvas = document.createElement('canvas');
     const isStory = format === 'story';
-    canvas.width = 1080;
-    canvas.height = isStory ? 1920 : 1080;
+    const isPrint = format === 'print';
+    canvas.width = isPrint ? 1200 : 1080;
+    canvas.height = isStory ? 1920 : isPrint ? 1500 : 1080;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D context unavailable');
@@ -71,6 +72,35 @@ export async function renderCharacterPng(
       ctx.fillStyle = '#6e5f57';
       ctx.font = '500 30px system-ui, sans-serif';
       ctx.fillText('Universo Julieta · Florencia Olivos', 540, 1740);
+    } else if (isPrint) {
+      // Postal imprimible estilo polaroid / agenda (4:5, 1200x1500px)
+      ctx.fillStyle = '#fffdf9';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#e5d9ca';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+      ctx.drawImage(img, 80, 80, 1040, 1040);
+
+      ctx.strokeStyle = '#dfd2c3';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(80, 80, 1040, 1040);
+
+      ctx.fillStyle = '#352824';
+      ctx.textAlign = 'center';
+      ctx.font = '700 52px Georgia, serif';
+      ctx.fillText(characterName.trim() || 'Mi personaje', 600, 1235);
+
+      if (moodPhrase.trim()) {
+        ctx.fillStyle = '#8a5d4b';
+        ctx.font = 'italic 500 32px Georgia, serif';
+        ctx.fillText(`"${moodPhrase.trim()}"`, 600, 1310);
+      }
+
+      ctx.fillStyle = '#7a6a61';
+      ctx.font = '500 26px system-ui, sans-serif';
+      ctx.fillText('Universo Julieta · Florencia Olivos', 600, 1415);
     } else {
       ctx.drawImage(img, 0, 0, 1080, 1080);
     }

@@ -1,10 +1,11 @@
-import { forwardRef } from 'react';
+import { forwardRef, useId } from 'react';
 import { CATALOG_ITEMS } from '../data/catalog';
 import type { CharacterSelection } from '../types/character';
 
 interface CharacterSvgProps {
   selection: CharacterSelection;
   className?: string;
+  transparentBackground?: boolean;
 }
 
 const INK = '#352824';
@@ -14,7 +15,7 @@ function findItem(id: string) {
 }
 
 export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
-  function CharacterSvg({ selection, className }, ref) {
+  function CharacterSvg({ selection, className, transparentBackground = false }, ref) {
     const { items, colors } = selection;
     const bgItem = findItem(items.background);
     const hairItem = findItem(items.hair);
@@ -34,14 +35,16 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
         aria-label={`Personaje ${selection.name || 'Julieta'}`}
       >
         {/* 1. CAPA FONDO */}
-        <g id="layer-background">
-          <rect width="1080" height="1080" fill={colors.background} />
-          {bgItem?.assetUrl ? (
-            <image href={bgItem.assetUrl} width="1080" height="1080" />
-          ) : (
-            <BackgroundPlaceholder id={items.background} />
-          )}
-        </g>
+        {!transparentBackground && (
+          <g id="layer-background">
+            <rect width="1080" height="1080" fill={colors.background} />
+            {bgItem?.assetUrl ? (
+              <image href={bgItem.assetUrl} width="1080" height="1080" />
+            ) : (
+              <BackgroundPlaceholder id={items.background} />
+            )}
+          </g>
+        )}
 
         {/* 2. CAPA PELO TRASERO */}
         <g id="layer-hair-back">
@@ -281,6 +284,7 @@ function BodyPlaceholder({ id, skinColor }: { id: string; skinColor: string }) {
 }
 
 function OutfitPlaceholder({ id, color }: { id: string; color: string }) {
+  const clipId = useId();
   const baseTorso =
     'M295 1080 C305 865, 370 760, 470 740 C510 770, 570 770, 610 740 C710 760, 775 865, 785 1080 Z';
 
@@ -288,10 +292,10 @@ function OutfitPlaceholder({ id, color }: { id: string; color: string }) {
     return (
       <g>
         <path d={baseTorso} fill="#fffaf3" stroke={INK} strokeWidth="12" strokeLinejoin="round" />
-        <clipPath id="clip-stripes">
+        <clipPath id={clipId}>
           <path d={baseTorso} />
         </clipPath>
-        <g clipPath="url(#clip-stripes)">
+        <g clipPath={`url(#${clipId})`}>
           {[800, 860, 920, 980, 1040].map((y) => (
             <rect key={y} x="270" y={y} width="540" height="26" fill={color} />
           ))}

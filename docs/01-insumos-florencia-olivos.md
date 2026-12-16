@@ -36,10 +36,12 @@ Definir esto con Florencia desde el inicio ahorra mucho tiempo:
    - El relleno se tiñe dinámicamente desde una paleta curada en el código.
    - Ventaja: menos archivos por exportar y más colores disponibles, ideal si ilustra en vector limpio.
 
-## 4. Insumos opcionales para Fase 2 (sin bloquear el lanzamiento)
+## 4. Insumos opcionales para Fase 2 y Escenas con Julieta (sin bloquear el lanzamiento)
 
+- **Julieta y amigos del ecosistema**: 1 ilustración oficial de Julieta (fondo transparente) y 2 a 3 amigos secundarios para las plantillas **Selfie con Julieta**, **Foto de amigos** y **Tarde con Julieta**.
+- **Escenarios ilustrados (`1080x1080 px`)**: cafetería, parque/picnic, escritorio de agenda, atardecer, ventana con lluvia.
 - **Mascotas / acompañantes** en una esquina (gato, perro, plantita, pajarito).
-- **Stickers flotantes** de sus agendas (estrellas, corazones, tazas, lunas) para decorar la tarjeta descargable.
+- **Stickers flotantes** de sus agendas (estrellas, corazones, tazas, lunas) para decorar la tarjeta descargable o la postal imprimible (`4:5`).
 - **Frases cortas / moods de Julieta** (8 a 12 frases tipo "Modo café y agenda", "Día de calma", "Creando bonito") para elegir en la tarjeta final.
 
 ## 5. Mensaje breve sugerido para enviarle a Florencia

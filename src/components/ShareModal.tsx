@@ -133,7 +133,7 @@ export function ShareModal({
         </div>
 
         {/* Selector de formato */}
-        <div className="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-[#eadfce] bg-[#fbf7f1] p-1">
+        <div className="mb-4 grid grid-cols-3 gap-1.5 rounded-2xl border border-[#eadfce] bg-[#fbf7f1] p-1">
           <button
             type="button"
             onClick={() => setFormat('story')}
@@ -143,7 +143,7 @@ export function ShareModal({
                 : 'text-[#52433c] hover:bg-[#f2e8da]'
             }`}
           >
-            Historia IG (9:16)
+            Historia (9:16)
           </button>
           <button
             type="button"
@@ -154,7 +154,18 @@ export function ShareModal({
                 : 'text-[#52433c] hover:bg-[#f2e8da]'
             }`}
           >
-            Post / Avatar (1:1)
+            Post (1:1)
+          </button>
+          <button
+            type="button"
+            onClick={() => setFormat('print')}
+            className={`rounded-xl py-2 text-xs font-semibold transition cursor-pointer ${
+              format === 'print'
+                ? 'bg-[#d96b52] text-white shadow-xs'
+                : 'text-[#52433c] hover:bg-[#f2e8da]'
+            }`}
+          >
+            Postal (4:5)
           </button>
         </div>
 

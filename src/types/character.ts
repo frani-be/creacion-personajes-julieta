@@ -57,4 +57,23 @@ export interface SavedCharacter {
   selection: CharacterSelection;
 }
 
-export type ExportFormat = 'avatar' | 'story';
+export type ExportFormat = 'avatar' | 'story' | 'print';
+
+export type SceneTemplateId = 'solo' | 'selfie-julieta' | 'amigos' | 'cafe-julieta';
+
+export type ScenarioId = 'cafeteria' | 'parque' | 'escritorio' | 'atardecer' | 'lluvia';
+
+export interface SceneTemplate {
+  id: SceneTemplateId;
+  label: string;
+  description: string;
+}
+
+export interface ScenarioOption {
+  id: ScenarioId;
+  label: string;
+  bgHex: string;
+  accentHex: string;
+  /** Ruta opcional a ilustración de escenario real de Florencia (1080x1080) */
+  assetUrl?: string;
+}
