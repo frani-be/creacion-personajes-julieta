@@ -1,5 +1,5 @@
 import { forwardRef, useId } from 'react';
-import { CATALOG_ITEMS } from '../data/catalog';
+import { CATALOG_ITEMS, DEFAULT_DETAIL_COLORS } from '../data/catalog';
 import type { CharacterSelection } from '../types/character';
 
 interface CharacterSvgProps {
@@ -27,6 +27,11 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
     const bottomItem = findItem(items.bottom);
     const shoesItem = findItem(items.shoes);
     const accItem = findItem(items.accessory);
+    const topDetail = colors.topDetail ?? DEFAULT_DETAIL_COLORS.topDetail;
+    const bottomDetail = colors.bottomDetail ?? DEFAULT_DETAIL_COLORS.bottomDetail;
+    const shoesDetail = colors.shoesDetail ?? DEFAULT_DETAIL_COLORS.shoesDetail;
+    const accessoryDetail = colors.accessoryDetail ?? DEFAULT_DETAIL_COLORS.accessoryDetail;
+    const lips = colors.lips ?? DEFAULT_DETAIL_COLORS.lips;
 
     const bottomOverTop = items.bottom === 'bottom-dress' || items.bottom === 'bottom-overall';
 
@@ -37,7 +42,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
         xmlns="http://www.w3.org/2000/svg"
         className={className}
         role="img"
-        aria-label={`Personaje ${selection.name || 'Julieta'}`}
+        aria-label={`Personaje ${selection.name || 'Mi personaje'}`}
       >
         {/* 1. CAPA FONDO */}
         {!transparentBackground && (
@@ -77,7 +82,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           {shoesItem?.assetUrl ? (
             <image href={shoesItem.assetUrl} width="1080" height="1080" />
           ) : (
-            <ShoesPlaceholder id={items.shoes} color={colors.shoes} />
+            <ShoesPlaceholder id={items.shoes} color={colors.shoes} detail={shoesDetail} />
           )}
         </g>
 
@@ -87,7 +92,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
             {bottomItem?.assetUrl ? (
               <image href={bottomItem.assetUrl} width="1080" height="1080" />
             ) : (
-              <BottomPlaceholder id={items.bottom} color={colors.bottom} />
+              <BottomPlaceholder id={items.bottom} color={colors.bottom} detail={bottomDetail} />
             )}
           </g>
         )}
@@ -96,7 +101,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           {topItem?.assetUrl ? (
             <image href={topItem.assetUrl} width="1080" height="1080" />
           ) : (
-            <TopPlaceholder id={items.top} color={colors.top} />
+            <TopPlaceholder id={items.top} color={colors.top} detail={topDetail} />
           )}
         </g>
 
@@ -105,7 +110,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
             {bottomItem?.assetUrl ? (
               <image href={bottomItem.assetUrl} width="1080" height="1080" />
             ) : (
-              <BottomPlaceholder id={items.bottom} color={colors.bottom} />
+              <BottomPlaceholder id={items.bottom} color={colors.bottom} detail={bottomDetail} />
             )}
           </g>
         )}
@@ -124,7 +129,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           {mouthItem?.assetUrl ? (
             <image href={mouthItem.assetUrl} width="1080" height="1080" />
           ) : (
-            <MouthPlaceholder id={items.mouth} />
+            <MouthPlaceholder id={items.mouth} lips={lips} />
           )}
         </g>
 
@@ -142,7 +147,7 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
           {accItem?.assetUrl ? (
             <image href={accItem.assetUrl} width="1080" height="1080" />
           ) : (
-            <AccessoryPlaceholder id={items.accessory} color={colors.accessory} />
+            <AccessoryPlaceholder id={items.accessory} color={colors.accessory} detail={accessoryDetail} />
           )}
         </g>
       </svg>
@@ -320,19 +325,19 @@ function FullBodyPlaceholder({ id, skinColor }: { id: string; skinColor: string 
   );
 }
 
-function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
+function ShoesPlaceholder({ id, color, detail }: { id: string; color: string; detail: string }) {
   if (id === 'shoes-sneakers') {
     return (
       <g>
         {/* Calcetines cortos */}
-        <rect x="476" y="888" width="46" height="40" fill="#fffdfa" stroke={INK} strokeWidth="8" />
-        <rect x="558" y="888" width="46" height="40" fill="#fffdfa" stroke={INK} strokeWidth="8" />
+        <rect x="476" y="888" width="46" height="40" fill={detail} stroke={INK} strokeWidth="8" />
+        <rect x="558" y="888" width="46" height="40" fill={detail} stroke={INK} strokeWidth="8" />
         {/* Zapatilla izquierda */}
         <path d="M452 932 C452 912, 524 912, 526 932 L526 972 C526 984, 444 986, 444 970 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
-        <rect x="444" y="968" width="82" height="16" rx="6" fill="#fffdfa" stroke={INK} strokeWidth="7" />
+        <rect x="444" y="968" width="82" height="16" rx="6" fill={detail} stroke={INK} strokeWidth="7" />
         {/* Zapatilla derecha */}
         <path d="M554 932 C556 912, 628 912, 628 932 L636 970 C636 986, 554 984, 554 972 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
-        <rect x="554" y="968" width="82" height="16" rx="6" fill="#fffdfa" stroke={INK} strokeWidth="7" />
+        <rect x="554" y="968" width="82" height="16" rx="6" fill={detail} stroke={INK} strokeWidth="7" />
       </g>
     );
   }
@@ -342,6 +347,8 @@ function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
       <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
         <path d="M472 858 L526 858 L526 978 L446 978 C446 948, 472 938, 472 918 Z" />
         <path d="M554 858 L608 858 L608 918 C608 938, 634 948, 634 978 L554 978 Z" />
+        <rect x="446" y="962" width="80" height="16" rx="5" fill={detail} />
+        <rect x="554" y="962" width="80" height="16" rx="5" fill={detail} />
       </g>
     );
   }
@@ -349,8 +356,8 @@ function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'shoes-loafers') {
     return (
       <g>
-        <rect x="476" y="886" width="46" height="42" fill="#f5ede0" stroke={INK} strokeWidth="8" />
-        <rect x="558" y="886" width="46" height="42" fill="#f5ede0" stroke={INK} strokeWidth="8" />
+        <rect x="476" y="886" width="46" height="42" fill={detail} stroke={INK} strokeWidth="8" />
+        <rect x="558" y="886" width="46" height="42" fill={detail} stroke={INK} strokeWidth="8" />
         <path d="M450 936 C456 920, 524 920, 526 940 L526 978 L446 978 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         <path d="M554 940 C556 920, 624 920, 630 936 L634 978 L554 978 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         <line x1="468" y1="948" x2="508" y2="948" stroke="#fffdfa" strokeWidth="6" strokeLinecap="round" />
@@ -363,8 +370,8 @@ function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
   return (
     <g>
       {/* Calcetines altos blancos */}
-      <rect x="476" y="852" width="46" height="78" fill="#fffdfa" stroke={INK} strokeWidth="8" />
-      <rect x="558" y="852" width="46" height="78" fill="#fffdfa" stroke={INK} strokeWidth="8" />
+      <rect x="476" y="852" width="46" height="78" fill={detail} stroke={INK} strokeWidth="8" />
+      <rect x="558" y="852" width="46" height="78" fill={detail} stroke={INK} strokeWidth="8" />
       {/* Zapatos Mary Jane */}
       <path d="M450 946 C454 924, 524 924, 526 946 L526 980 L446 980 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
       <path d="M554 946 C556 924, 626 924, 630 946 L634 980 L554 980 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
@@ -375,7 +382,7 @@ function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
   );
 }
 
-function BottomPlaceholder({ id, color }: { id: string; color: string }) {
+function BottomPlaceholder({ id, color, detail }: { id: string; color: string; detail: string }) {
   if (id === 'bottom-skirt') {
     return (
       <g>
@@ -386,6 +393,7 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
           strokeWidth="9"
           strokeLinejoin="round"
         />
+        <rect x="462" y="588" width="156" height="20" rx="6" fill={detail} stroke={INK} strokeWidth="7" />
         <line x1="504" y1="600" x2="482" y2="780" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
         <line x1="540" y1="600" x2="540" y2="784" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
         <line x1="576" y1="600" x2="598" y2="780" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
@@ -397,7 +405,7 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
     return (
       <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
         <path d="M464 595 L616 595 L642 912 L552 912 L540 706 L528 912 L438 912 Z" />
-        <line x1="468" y1="628" x2="612" y2="628" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
+        <rect x="462" y="588" width="156" height="20" rx="6" fill={detail} stroke={INK} strokeWidth="7" />
       </g>
     );
   }
@@ -405,8 +413,8 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'bottom-dress') {
     return (
       <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
-        <rect x="478" y="405" width="24" height="100" rx="8" />
-        <rect x="578" y="405" width="24" height="100" rx="8" />
+        <rect x="478" y="405" width="24" height="100" rx="8" fill={detail} />
+        <rect x="578" y="405" width="24" height="100" rx="8" fill={detail} />
         <path d="M466 495 L614 495 L666 792 C600 810, 480 810, 414 792 Z" />
       </g>
     );
@@ -424,9 +432,9 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
           strokeWidth="9"
           strokeLinejoin="round"
         />
-        <rect x="506" y="538" width="68" height="48" rx="10" fill={color} stroke={INK} strokeWidth="7" />
-        <circle cx="492" cy="516" r="7" fill="#f7cf78" stroke={INK} strokeWidth="5" />
-        <circle cx="588" cy="516" r="7" fill="#f7cf78" stroke={INK} strokeWidth="5" />
+        <rect x="506" y="538" width="68" height="48" rx="10" fill={detail} stroke={INK} strokeWidth="7" />
+        <circle cx="492" cy="516" r="7" fill={detail} stroke={INK} strokeWidth="5" />
+        <circle cx="588" cy="516" r="7" fill={detail} stroke={INK} strokeWidth="5" />
       </g>
     );
   }
@@ -435,12 +443,12 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
   return (
     <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
       <path d="M466 595 L614 595 L622 906 L552 906 L540 712 L528 906 L458 906 Z" />
-      <line x1="468" y1="628" x2="612" y2="628" stroke={INK} strokeOpacity="0.25" strokeWidth="6" />
+      <rect x="462" y="588" width="156" height="20" rx="6" fill={detail} stroke={INK} strokeWidth="7" />
     </g>
   );
 }
 
-function TopPlaceholder({ id, color }: { id: string; color: string }) {
+function TopPlaceholder({ id, color, detail }: { id: string; color: string; detail: string }) {
   const clipId = useId();
   const baseBody =
     'M452 406 C495 424, 585 424, 628 406 L678 552 L636 566 L618 492 L620 612 L460 612 L462 492 L444 566 L402 552 Z';
@@ -452,11 +460,11 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
     ];
     return (
       <g>
-        <path d={baseBody} fill="#fffdfa" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         <clipPath id={clipId}>
           <path d={baseBody} />
         </clipPath>
-        <g clipPath={`url(#${clipId})`} fill={color}>
+        <g clipPath={`url(#${clipId})`} fill={detail}>
           {hearts.map(([x, y]) => (
             <path
               key={`${x}-${y}`}
@@ -475,13 +483,13 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'top-stripes') {
     return (
       <g>
-        <path d={baseBody} fill="#fffaf3" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         <clipPath id={clipId}>
           <path d={baseBody} />
         </clipPath>
         <g clipPath={`url(#${clipId})`}>
           {[432, 466, 500, 534, 568, 602].map((y) => (
-            <rect key={y} x="390" y={y} width="300" height="16" fill={color} />
+            <rect key={y} x="390" y={y} width="300" height="16" fill={detail} />
           ))}
         </g>
         <path d={baseBody} fill="none" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
@@ -493,11 +501,11 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
     return (
       <g>
         <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
-        <path d="M510 412 L540 488 L570 412 Z" fill="#fffdfa" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <path d="M510 412 L540 488 L570 412 Z" fill={detail} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         <line x1="540" y1="488" x2="540" y2="612" stroke={INK} strokeWidth="8" />
-        <circle cx="526" cy="518" r="6" fill="#fffdfa" stroke={INK} strokeWidth="4" />
-        <circle cx="526" cy="554" r="6" fill="#fffdfa" stroke={INK} strokeWidth="4" />
-        <circle cx="526" cy="590" r="6" fill="#fffdfa" stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="518" r="6" fill={detail} stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="554" r="6" fill={detail} stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="590" r="6" fill={detail} stroke={INK} strokeWidth="4" />
       </g>
     );
   }
@@ -509,7 +517,7 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
         {/* Cuello bobo blanco */}
         <path
           d="M506 404 C480 426, 488 462, 536 446 C588 462, 600 426, 574 404 Z"
-          fill="#fffdfa"
+          fill={detail}
           stroke={INK}
           strokeWidth="8"
           strokeLinejoin="round"
@@ -524,8 +532,8 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
         <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         {/* Capucha + bolsillo canguro */}
         <path d="M492 406 C508 446, 572 446, 588 406" fill="none" stroke={INK} strokeWidth="8" />
-        <line x1="522" y1="436" x2="522" y2="486" stroke="#fffdfa" strokeWidth="6" strokeLinecap="round" />
-        <line x1="558" y1="436" x2="558" y2="486" stroke="#fffdfa" strokeWidth="6" strokeLinecap="round" />
+        <line x1="522" y1="436" x2="522" y2="486" stroke={detail} strokeWidth="6" strokeLinecap="round" />
+        <line x1="558" y1="436" x2="558" y2="486" stroke={detail} strokeWidth="6" strokeLinecap="round" />
         <path d="M494 548 L586 548 L596 594 L484 594 Z" fill={color} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
       </g>
     );
@@ -536,9 +544,9 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
     <g>
       <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
       <rect x="502" y="378" width="76" height="44" rx="14" fill={color} stroke={INK} strokeWidth="8" />
-      <line x1="524" y1="384" x2="524" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
-      <line x1="540" y1="384" x2="540" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
-      <line x1="556" y1="384" x2="556" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
+      <line x1="524" y1="384" x2="524" y2="416" stroke={detail} strokeWidth="5" />
+      <line x1="540" y1="384" x2="540" y2="416" stroke={detail} strokeWidth="5" />
+      <line x1="556" y1="384" x2="556" y2="416" stroke={detail} strokeWidth="5" />
     </g>
   );
 }
@@ -583,18 +591,18 @@ function EyesPlaceholder({ id }: { id: string }) {
   );
 }
 
-function MouthPlaceholder({ id }: { id: string }) {
+function MouthPlaceholder({ id, lips }: { id: string; lips: string }) {
   if (id === 'mouth-cherry') {
     return (
       <g>
-        <ellipse cx="540" cy="304" rx="15" ry="11" fill={RED} stroke={INK} strokeWidth="5" />
+        <ellipse cx="540" cy="304" rx="15" ry="11" fill={lips} stroke={INK} strokeWidth="5" />
         <path d="M527 304 Q540 308 553 304" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
       </g>
     );
   }
   if (id === 'mouth-laugh') {
     return (
-      <path d="M512 292 Q540 330 568 292 Z" fill={RED} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+      <path d="M512 292 Q540 330 568 292 Z" fill={lips} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
     );
   }
   if (id === 'mouth-cat') {
@@ -642,7 +650,7 @@ function HairFrontPlaceholder({ id, color }: { id: string; color: string }) {
   );
 }
 
-function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
+function AccessoryPlaceholder({ id, color, detail }: { id: string; color: string; detail: string }) {
   if (id === 'acc-none') return null;
 
   if (id === 'acc-bow') {
@@ -651,7 +659,7 @@ function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
         <path d="M0 0 L-44 -26 C-54 -6, -54 10, -44 28 Z" fill={color} />
         <path d="M0 0 L44 -26 C54 -6, 54 10, 44 28 Z" fill={color} />
         <path d="M-6 4 L-22 46 M6 4 L20 46" fill="none" strokeLinecap="round" />
-        <circle cx="0" cy="0" r="11" fill={color} />
+        <circle cx="0" cy="0" r="11" fill={detail} />
       </g>
     );
   }
@@ -664,7 +672,7 @@ function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
         {/* Bolsa tote */}
         <path
           d="M622 548 L718 548 L728 666 C728 676, 720 684, 710 684 L630 684 C620 684, 612 676, 612 666 Z"
-          fill="#fffdfa"
+          fill={detail}
           stroke={INK}
           strokeWidth="8"
           strokeLinejoin="round"
@@ -724,7 +732,7 @@ function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
         <circle cx="10" cy="14" r="14" fill={color} stroke={INK} strokeWidth="6" />
         <circle cx="-10" cy="14" r="14" fill={color} stroke={INK} strokeWidth="6" />
         <circle cx="-15" cy="-5" r="14" fill={color} stroke={INK} strokeWidth="6" />
-        <circle cx="0" cy="0" r="10" fill="#f7cf78" stroke={INK} strokeWidth="6" />
+        <circle cx="0" cy="0" r="10" fill={detail} stroke={INK} strokeWidth="6" />
       </g>
     );
   }

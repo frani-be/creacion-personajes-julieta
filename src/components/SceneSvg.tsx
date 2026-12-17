@@ -62,6 +62,8 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
           <svg x="350" y="135" width="760" height="760" viewBox="0 0 1080 1080">
             <CharacterSvg selection={selection} transparentBackground />
           </svg>
+          <CharacterTag x={350} y={842} label="Julieta" />
+          <CharacterTag x={730} y={842} label={playerName(selection.name)} player />
           {/* Marco tipo polaroid + stickers */}
           <g id="selfie-frame-overlay">
             <rect
@@ -104,7 +106,7 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
 
       {sceneTemplate === 'amigos' && (
         <g id="scene-friends">
-          {/* Grupo completo de cuerpo entero: Sofi, Julieta, Tu personaje, Mateo */}
+          {/* Grupo completo de cuerpo entero: Ale, Max, Julieta y tu personaje */}
           <svg x="-90" y="255" width="560" height="560" viewBox="0 0 1080 1080">
             <CharacterSvg selection={FRIEND_ONE_CHARACTER} transparentBackground />
           </svg>
@@ -117,6 +119,10 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
           <svg x="385" y="305" width="600" height="600" viewBox="0 0 1080 1080">
             <CharacterSvg selection={selection} transparentBackground />
           </svg>
+          <CharacterTag x={190} y={774} label="Ale" />
+          <CharacterTag x={890} y={774} label="Max" />
+          <CharacterTag x={395} y={860} label="Julieta" />
+          <CharacterTag x={685} y={860} label={playerName(selection.name)} player />
           {/* Guirnalda superior de celebracion */}
           <g stroke={INK} strokeWidth="6" fill="none">
             <path d="M0 95 Q270 175 540 120 Q810 175 1080 95" />
@@ -139,6 +145,8 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
           <svg x="390" y="130" width="700" height="700" viewBox="0 0 1080 1080">
             <CharacterSvg selection={selection} transparentBackground />
           </svg>
+          <CharacterTag x={340} y={1000} label="Julieta" />
+          <CharacterTag x={740} y={1000} label={playerName(selection.name)} player />
           {/* Mesita baja de cafe al centro para que se vean los outfits */}
           <g id="cafe-table">
             <rect x="330" y="838" width="420" height="34" rx="14" fill={INK} stroke={INK} strokeWidth="8" />
@@ -161,6 +169,39 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
     </svg>
   );
 });
+
+function playerName(name: string) {
+  return name.trim().slice(0, 14) || 'Yo';
+}
+
+function CharacterTag({ x, y, label, player = false }: { x: number; y: number; label: string; player?: boolean }) {
+  const width = Math.max(84, label.length * 15 + 30);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        x={-width / 2}
+        y={0}
+        width={width}
+        height="38"
+        rx="14"
+        fill={player ? RED : '#fffdfa'}
+        stroke={INK}
+        strokeWidth="4"
+      />
+      <text
+        x="0"
+        y="26"
+        textAnchor="middle"
+        fill={player ? '#ffffff' : INK}
+        fontFamily="'DM Sans', Arial, sans-serif"
+        fontSize="26"
+        fontWeight="700"
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
 
 function Star({ x, y, r, fill, rotate = 0 }: { x: number; y: number; r: number; fill: string; rotate?: number }) {
   const pts = Array.from({ length: 10 }, (_, i) => {

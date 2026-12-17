@@ -11,6 +11,7 @@ alwaysApply: true
 - Identidad visual **rojo y negro** basada en la Julieta real de Florencia Olivos (ver `docs/05-identidad-visual-julieta.md`): Rojo Julieta `#e3173a` para acciones y marca, negro tinta `#1d1a1a` para trazos y sombras tipo sticker, papel cuadriculado de agenda y rosa rubor en detalles. Tipografías: `Caveat Brush` (logotipo provisorio), `Playfair Display` (títulos), `Patrick Hand` (anotaciones) y `DM Sans` (controles).
 - El copy combina la estética cozy e ilustrada del Universo Julieta con una voz editorial de moda chilena en español chic (referente: **Cranberry Chic Magazine**): usar español elegante y cercano, incorporando solo términos de moda ya naturalizados como `Tops`, `Bottoms`, `Look` y `Mood`, sin recargar de inglés.
 - En escenas grupales y fotos finales, **Julieta lleva siempre pelo negro** como rasgo reconocible del personaje.
+- La personaje que se viste es la usuaria (su propia versión), nunca Julieta: Julieta aparece como anfitriona y en las fotos finales.
 - **Nunca usar guion largo (`—`)** en ningún texto de interfaz, documentación ni copy del proyecto; usar comas, puntos o dos puntos.
 
 ## 2. Ergonomía y usabilidad (mobile-first)

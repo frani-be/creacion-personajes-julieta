@@ -107,7 +107,7 @@ export function App() {
               </div>
             </div>
             <h1 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#1d1a1a] sm:text-4xl">
-              Arma tu look del día
+              Crea tu personaje y tu look
             </h1>
             <p className="sticker-sm relative mt-3 inline-block rounded-2xl rounded-bl-none bg-white px-3.5 py-1.5 font-hand text-lg leading-snug text-[#1d1a1a]">
               Hola, soy Julieta. ¿Armamos tu look y nos sacamos una foto?
@@ -139,7 +139,7 @@ export function App() {
               <div className="absolute top-0 right-3 bottom-0 w-3.5 bg-[#1d1a1a]" aria-hidden="true" />
 
               <div className="mb-2 flex items-baseline justify-between gap-2 px-1">
-                <span className="font-script text-3xl leading-none text-white">Julieta</span>
+                <span className="font-script text-3xl leading-none text-white">Mi personaje</span>
                 <span className="truncate font-hand text-lg text-white/90">{selection.name || 'Mi look'}</span>
               </div>
               <div className="relative overflow-hidden rounded-2xl border-2 border-[#1d1a1a] bg-white">
@@ -190,8 +190,8 @@ export function App() {
                   value={selection.name}
                   onChange={(e) => setName(e.target.value)}
                   maxLength={32}
-                  placeholder="Nombra tu look..."
-                  aria-label="Nombre de tu look"
+                  placeholder="Tu nombre o el de tu look"
+                  aria-label="Nombre de tu personaje"
                   className="min-w-0 flex-1 rounded-xl border-2 border-[#1d1a1a] bg-white px-3.5 py-2.5 font-hand text-lg leading-none text-[#1d1a1a] outline-none focus:ring-4 focus:ring-[#e3173a]/25"
                 />
                 <button

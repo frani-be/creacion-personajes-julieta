@@ -10,6 +10,10 @@ Todas las ilustraciones deben exportarse sobre el **mismo lienzo maestro**:
 - **Pose consistente (cuerpo completo)**: dibujar una silueta base de **cuerpo completo** (cabeza, cuello, torso, brazos y piernas) fija en el centro del lienzo, y dibujar cada prenda (arriba, abajo, vestidos, calzado), peinado, expresión y accesorio encima de esa misma silueta. Al exportar cada capa por separado, ocultar la silueta base.
 - **Peinados largos**: exportar en dos capas separadas cuando el pelo pasa por detrás de los hombros y por delante de la frente: `pelo-nombre-back.png` y `pelo-nombre-front.png`.
 
+## Prendas recoloreables
+
+Entregar cada prenda como dos capas separadas sobre el mismo lienzo de `1080 x 1080 px`: base (color principal) y detalle (estampado, cuello, botones o suela). Usar color plano o escala de grises para que la app pueda teñir ambas capas.
+
 ## 2. Lista de insumos recomendados para el MVP (primera versión publicable)
 
 Con este volumen ya se generan miles de combinaciones reales sin abrumar a Florencia en la primera entrega:

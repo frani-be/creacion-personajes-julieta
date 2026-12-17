@@ -85,6 +85,34 @@ export const ACCESSORY_PALETTE: ColorOption[] = [
   { id: 'blanco', label: 'Blanco', hex: '#fbf8f4' },
 ];
 
+export const DETAIL_PALETTE: ColorOption[] = [
+  { id: 'blanco-papel', label: 'Blanco papel', hex: '#fbf8f4' },
+  { id: 'rojo-julieta', label: 'Rojo Julieta', hex: '#e3173a' },
+  { id: 'negro-tinta', label: 'Negro tinta', hex: '#25201f' },
+  { id: 'rosa-chicle', label: 'Rosa chicle', hex: '#f39bb0' },
+  { id: 'azul-cerezo', label: 'Azul cerezo', hex: '#8fb3dc' },
+  { id: 'mostaza', label: 'Mostaza', hex: '#e2b14d' },
+  { id: 'salvia', label: 'Salvia', hex: '#88a487' },
+  { id: 'dorado', label: 'Dorado', hex: '#d39f42' },
+];
+
+export const LIPS_PALETTE: ColorOption[] = [
+  { id: 'cereza', label: 'Cereza', hex: '#e3173a' },
+  { id: 'rosa-nude', label: 'Rosa nude', hex: '#d98a8f' },
+  { id: 'frambuesa', label: 'Frambuesa', hex: '#b8235a' },
+  { id: 'coral', label: 'Coral', hex: '#ef7a5f' },
+  { id: 'burdeo', label: 'Burdeo', hex: '#7d2335' },
+  { id: 'natural', label: 'Natural', hex: '#c98579' },
+];
+
+export const DEFAULT_DETAIL_COLORS = {
+  topDetail: '#fbf8f4',
+  bottomDetail: '#fbf8f4',
+  shoesDetail: '#fbf8f4',
+  accessoryDetail: '#fbf8f4',
+  lips: '#e3173a',
+};
+
 export const CATALOG_ITEMS: CatalogItem[] = [
   // Tops
   { id: 'top-hearts', category: 'top', label: 'Camisa de corazones' },
@@ -117,14 +145,14 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   { id: 'acc-flower', category: 'accessory', label: 'Flor de magnolio' },
 
   // Pelo
-  { id: 'hair-bob', category: 'hair', label: 'Melena Julieta' },
+  { id: 'hair-bob', category: 'hair', label: 'Melena con flequillo' },
   { id: 'hair-long', category: 'hair', label: 'Largo con capas' },
   { id: 'hair-buns', category: 'hair', label: 'Dos tomates' },
   { id: 'hair-curly', category: 'hair', label: 'Rizos con volumen' },
   { id: 'hair-short', category: 'hair', label: 'Corto despeinado' },
 
   // Mirada
-  { id: 'eyes-classic', category: 'eyes', label: 'Mirada Julieta' },
+  { id: 'eyes-classic', category: 'eyes', label: 'Mirada dulce' },
   { id: 'eyes-happy', category: 'eyes', label: 'Ojos sonriendo' },
   { id: 'eyes-wink', category: 'eyes', label: 'Guiño cómplice' },
   { id: 'eyes-sparkle', category: 'eyes', label: 'Mirada brillante' },
@@ -137,7 +165,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   { id: 'mouth-calm', category: 'mouth', label: 'Serena' },
 
   // Piel
-  { id: 'skin-freckles', category: 'skin', label: 'Pecas Julieta' },
+  { id: 'skin-freckles', category: 'skin', label: 'Pecas' },
   { id: 'skin-soft', category: 'skin', label: 'Rubor natural' },
   { id: 'skin-hearts', category: 'skin', label: 'Corazoncito' },
 
@@ -158,7 +186,7 @@ export const MOOD_PHRASES: string[] = [
 ];
 
 export const DEFAULT_SELECTION: CharacterSelection = {
-  name: 'Mi look Julieta',
+  name: 'Mi look',
   mood: MOOD_PHRASES[0],
   items: {
     top: 'top-stripes',
@@ -175,28 +203,33 @@ export const DEFAULT_SELECTION: CharacterSelection = {
     background: BACKGROUND_PALETTE[0].hex,
     skin: SKIN_PALETTE[1].hex,
     hair: HAIR_PALETTE[1].hex,
-    top: TOP_PALETTE[0].hex,
+    top: TOP_PALETTE[1].hex,
     bottom: BOTTOM_PALETTE[1].hex,
     shoes: SHOES_PALETTE[1].hex,
     accessory: ACCESSORY_PALETTE[0].hex,
+    topDetail: '#e3173a',
+    bottomDetail: '#e3173a',
+    shoesDetail: '#fbf8f4',
+    accessoryDetail: '#fbf8f4',
+    lips: '#e3173a',
   },
 };
 
 export const LOOK_PRESETS: LookPreset[] = [
   {
-    id: 'preset-julieta',
+    id: 'preset-rojo-negro',
     label: 'Rojo y negro',
-    tagline: 'Camisa de corazones, falda y botines',
+    tagline: 'Cardigan rojo, falda negra y moño',
     selection: {
       name: 'Rojo y negro',
       mood: 'Sigue adelante',
       items: {
-        top: 'top-hearts',
+        top: 'top-cardigan',
         bottom: 'bottom-skirt',
-        shoes: 'shoes-boots',
-        accessory: 'acc-tote',
-        hair: 'hair-bob',
-        eyes: 'eyes-classic',
+        shoes: 'shoes-maryjane',
+        accessory: 'acc-bow',
+        hair: 'hair-long',
+        eyes: 'eyes-sparkle',
         mouth: 'mouth-cherry',
         skin: 'skin-freckles',
         background: 'bg-grid',
@@ -204,11 +237,16 @@ export const LOOK_PRESETS: LookPreset[] = [
       colors: {
         background: BACKGROUND_PALETTE[0].hex,
         skin: SKIN_PALETTE[0].hex,
-        hair: HAIR_PALETTE[0].hex,
+        hair: HAIR_PALETTE[1].hex,
         top: TOP_PALETTE[0].hex,
-        bottom: BOTTOM_PALETTE[0].hex,
-        shoes: SHOES_PALETTE[0].hex,
-        accessory: ACCESSORY_PALETTE[1].hex,
+        bottom: '#25201f',
+        shoes: '#25201f',
+        accessory: '#e3173a',
+        topDetail: '#fbf8f4',
+        bottomDetail: '#e3173a',
+        shoesDetail: '#fbf8f4',
+        accessoryDetail: '#fbf8f4',
+        lips: '#e3173a',
       },
     },
   },
@@ -234,10 +272,15 @@ export const LOOK_PRESETS: LookPreset[] = [
         background: BACKGROUND_PALETTE[4].hex,
         skin: SKIN_PALETTE[2].hex,
         hair: HAIR_PALETTE[1].hex,
-        top: TOP_PALETTE[0].hex,
+        top: '#fbf8f4',
         bottom: BOTTOM_PALETTE[1].hex,
         shoes: SHOES_PALETTE[3].hex,
         accessory: ACCESSORY_PALETTE[0].hex,
+        topDetail: '#e3173a',
+        bottomDetail: '#e3173a',
+        shoesDetail: '#fbf8f4',
+        accessoryDetail: '#fbf8f4',
+        lips: '#c98579',
       },
     },
   },
@@ -267,6 +310,11 @@ export const LOOK_PRESETS: LookPreset[] = [
         bottom: BOTTOM_PALETTE[2].hex,
         shoes: SHOES_PALETTE[1].hex,
         accessory: ACCESSORY_PALETTE[2].hex,
+        topDetail: '#fbf8f4',
+        bottomDetail: '#fbf8f4',
+        shoesDetail: '#f39bb0',
+        accessoryDetail: '#e2b14d',
+        lips: '#b8235a',
       },
     },
   },
@@ -296,6 +344,11 @@ export const LOOK_PRESETS: LookPreset[] = [
         bottom: BOTTOM_PALETTE[3].hex,
         shoes: SHOES_PALETTE[2].hex,
         accessory: ACCESSORY_PALETTE[0].hex,
+        topDetail: '#fbf8f4',
+        bottomDetail: '#e3173a',
+        shoesDetail: '#25201f',
+        accessoryDetail: '#fbf8f4',
+        lips: '#ef7a5f',
       },
     },
   },

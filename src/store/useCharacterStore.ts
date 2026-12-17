@@ -5,7 +5,9 @@ import {
   BOTTOM_PALETTE,
   CATALOG_ITEMS,
   DEFAULT_SELECTION,
+  DETAIL_PALETTE,
   HAIR_PALETTE,
+  LIPS_PALETTE,
   LOOK_PRESETS,
   MOOD_PHRASES,
   SHOES_PALETTE,
@@ -163,8 +165,23 @@ export const useCharacterStore = create<CharacterStore>((set, get) => ({
           bottom: pickRandom(BOTTOM_PALETTE).hex,
           shoes: pickRandom(SHOES_PALETTE).hex,
           accessory: pickRandom(ACCESSORY_PALETTE).hex,
+          topDetail: pickRandom(DETAIL_PALETTE).hex,
+          bottomDetail: pickRandom(DETAIL_PALETTE).hex,
+          shoesDetail: pickRandom(DETAIL_PALETTE).hex,
+          accessoryDetail: pickRandom(DETAIL_PALETTE).hex,
+          lips: pickRandom(LIPS_PALETTE).hex,
         },
       };
+      for (const [detailKey, mainKey] of [
+        ['topDetail', 'top'],
+        ['bottomDetail', 'bottom'],
+        ['shoesDetail', 'shoes'],
+        ['accessoryDetail', 'accessory'],
+      ] as const) {
+        if (next.colors[detailKey] === next.colors[mainKey]) {
+          next.colors[detailKey] = pickRandom(DETAIL_PALETTE).hex;
+        }
+      }
       return {
         selection: next,
         past: [...state.past.slice(-(MAX_HISTORY - 1)), cloneSelection(state.selection)],

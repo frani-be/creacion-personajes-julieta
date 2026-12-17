@@ -37,6 +37,11 @@ export interface CharacterSelection {
     bottom: string;
     shoes: string;
     accessory: string;
+    topDetail?: string;
+    bottomDetail?: string;
+    shoesDetail?: string;
+    accessoryDetail?: string;
+    lips?: string;
   };
 }
 

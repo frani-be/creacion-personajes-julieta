@@ -2,6 +2,8 @@
 
 Dirección visual del prototipo inspirada en la Julieta publicada por Florencia Olivos (agendas, croqueras y diarios de Vasalisa Ediciones). Los dibujos actuales siguen siendo **placeholders provisorios**: esta guía define el marco de marca donde luego se insertan las ilustraciones oficiales.
 
+El personaje que personaliza la usuaria es su propia versión, no Julieta; Julieta se mantiene como anfitriona y personaje de las fotos finales.
+
 ## Referentes observados
 
 - Julieta volvió "con su look en rojo y negro": pelo negro con flequillo lateral, ojos ovalados pequeños, mejillas rosadas con pecas y labios rojos.
