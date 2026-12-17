@@ -20,7 +20,7 @@ export function ScenePicker({
   return (
     <div className="space-y-6">
       <div>
-        <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
+        <p className="mb-2.5 font-hand text-lg leading-none text-[#e3173a]">
           Encuadre editorial
         </p>
         <div className="grid grid-cols-2 gap-3">
@@ -31,13 +31,13 @@ export function ScenePicker({
                 key={tpl.id}
                 type="button"
                 onClick={() => onSelectTemplate(tpl.id)}
-                className={`flex flex-col items-center gap-2 rounded-2xl border p-2.5 text-center transition cursor-pointer ${
+                className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-2.5 text-center transition cursor-pointer ${
                   isSelected
-                    ? 'border-[#d96b52] bg-[#fdf2ee] shadow-xs ring-1 ring-[#d96b52]'
-                    : 'border-[#e9dfd2] bg-[#fffdf9] hover:border-[#d4c3b0] hover:bg-[#faf4ea]'
+                    ? 'border-[#1d1a1a] bg-[#fde8eb] shadow-[4px_4px_0_#e3173a]'
+                    : 'border-[#ecd9d6] bg-[#fffdfa] hover:border-[#1d1a1a] hover:bg-[#fdf0f1]'
                 }`}
               >
-                <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#eee5d9] bg-[#fbf7f1]">
+                <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#ecd9d6] bg-[#fffdfa]">
                   <SceneSvg
                     selection={selection}
                     sceneTemplate={tpl.id}
@@ -46,8 +46,8 @@ export function ScenePicker({
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#2f2622]">{tpl.label}</p>
-                  <p className="mt-0.5 text-[11px] text-[#7a6a61]">{tpl.description}</p>
+                  <p className="text-xs font-semibold text-[#1d1a1a]">{tpl.label}</p>
+                  <p className="mt-0.5 text-[11px] text-[#5d5552]">{tpl.description}</p>
                 </div>
               </button>
             );
@@ -56,7 +56,7 @@ export function ScenePicker({
       </div>
 
       <div>
-        <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
+        <p className="mb-2.5 font-hand text-lg leading-none text-[#e3173a]">
           Escenario
         </p>
         <div className="flex flex-wrap gap-2">
@@ -67,10 +67,10 @@ export function ScenePicker({
                 key={sc.id}
                 type="button"
                 onClick={() => onSelectScenario(sc.id)}
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-full border-2 px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
                   isSelected
-                    ? 'border-[#d96b52] bg-[#d96b52] text-white shadow-xs'
-                    : 'border-[#e9dfd2] bg-[#fbf7f1] text-[#3b2f29] hover:border-[#d4c3b0] hover:bg-[#f5ece0]'
+                    ? 'border-[#1d1a1a] bg-[#e3173a] text-white shadow-[2px_2px_0_#1d1a1a]'
+                    : 'border-[#ecd9d6] bg-[#fffdfa] text-[#1d1a1a] hover:border-[#1d1a1a] hover:bg-[#fdf0f1]'
                 }`}
               >
                 <span

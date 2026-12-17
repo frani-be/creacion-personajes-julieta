@@ -45,7 +45,7 @@ export function ItemPicker({
     <div className="space-y-6">
       {palette && colorKey && (
         <div>
-          <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
+          <p className="mb-2.5 font-hand text-lg leading-none text-[#e3173a]">
             Paleta de color
           </p>
           <div className="flex flex-wrap gap-2.5">
@@ -60,7 +60,7 @@ export function ItemPicker({
                   onClick={() => onSelectColor(colorKey, color.hex)}
                   className={`h-9 w-9 rounded-full border-2 transition cursor-pointer ${
                     isSelected
-                      ? 'scale-110 border-[#2f2622] ring-2 ring-[#d96b52]/40'
+                      ? 'scale-110 border-[#1d1a1a] ring-2 ring-[#e3173a]/40'
                       : 'border-white shadow-xs hover:scale-105'
                   }`}
                   style={{ backgroundColor: color.hex }}
@@ -72,7 +72,7 @@ export function ItemPicker({
       )}
 
       <div>
-        <p className="mb-2.5 text-xs font-semibold tracking-wider text-[#6e5f57] uppercase">
+        <p className="mb-2.5 font-hand text-lg leading-none text-[#e3173a]">
           Selección de {categoryLabel}
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -91,16 +91,16 @@ export function ItemPicker({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectItem(category, item.id)}
-                className={`group flex flex-col items-center gap-2 rounded-2xl border p-2.5 transition cursor-pointer ${
+                className={`group flex flex-col items-center gap-2 rounded-2xl border-2 p-2.5 transition cursor-pointer ${
                   isSelected
-                    ? 'border-[#d96b52] bg-[#fdf2ee] shadow-xs ring-1 ring-[#d96b52]'
-                    : 'border-[#e9dfd2] bg-[#fffdf9] hover:border-[#d4c3b0] hover:bg-[#faf4ea]'
+                    ? 'border-[#1d1a1a] bg-[#fde8eb] shadow-[4px_4px_0_#e3173a]'
+                    : 'border-[#ecd9d6] bg-[#fffdfa] hover:border-[#1d1a1a] hover:bg-[#fdf0f1]'
                 }`}
               >
-                <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#eee5d9] bg-[#fbf7f1]">
+                <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#ecd9d6] bg-[#fffdfa]">
                   <CharacterSvg selection={previewSelection} className="h-full w-full" />
                 </div>
-                <span className="text-xs font-medium text-[#3b2f29]">{item.label}</span>
+                <span className="text-xs font-medium text-[#1d1a1a]">{item.label}</span>
               </button>
             );
           })}

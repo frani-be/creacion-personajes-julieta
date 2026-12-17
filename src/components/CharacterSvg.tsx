@@ -8,7 +8,8 @@ interface CharacterSvgProps {
   transparentBackground?: boolean;
 }
 
-const INK = '#352824';
+const INK = '#1d1a1a';
+const RED = '#e3173a';
 
 function findItem(id: string) {
   return CATALOG_ITEMS.find((item) => item.id === id);
@@ -152,10 +153,10 @@ export const CharacterSvg = forwardRef<SVGSVGElement, CharacterSvgProps>(
 function BackgroundPlaceholder({ id }: { id: string }) {
   if (id === 'bg-grid') {
     const lines = [];
-    for (let i = 90; i < 1080; i += 90) {
+    for (let i = 54; i < 1080; i += 54) {
       lines.push(
-        <line key={`v-${i}`} x1={i} y1={0} x2={i} y2={1080} stroke={INK} strokeOpacity="0.08" strokeWidth="3" />,
-        <line key={`h-${i}`} x1={0} y1={i} x2={1080} y2={i} stroke={INK} strokeOpacity="0.08" strokeWidth="3" />
+        <line key={`v-${i}`} x1={i} y1={0} x2={i} y2={1080} stroke={RED} strokeOpacity="0.16" strokeWidth="2.5" />,
+        <line key={`h-${i}`} x1={0} y1={i} x2={1080} y2={i} stroke={RED} strokeOpacity="0.16" strokeWidth="2.5" />
       );
     }
     return <g>{lines}</g>;
@@ -175,11 +176,12 @@ function BackgroundPlaceholder({ id }: { id: string }) {
       [165, 190], [885, 185], [210, 480], [885, 510], [185, 810], [875, 800],
     ];
     return (
-      <g fill="#d99a4e" fillOpacity="0.5">
+      <g fill={RED} stroke={INK} strokeWidth="4" strokeLinejoin="round">
         {pts.map(([x, y], idx) => (
           <path
             key={idx}
-            d={`M${x} ${y - 20} L${x + 6} ${y - 6} L${x + 20} ${y} L${x + 6} ${y + 6} L${x} ${y + 20} L${x - 6} ${y + 6} L${x - 20} ${y} L${x - 6} ${y - 6} Z`}
+            transform={`rotate(${idx * 17 - 30} ${x} ${y})`}
+            d={`M${x} ${y - 30} L${x + 9} ${y - 10} L${x + 30} ${y - 9} L${x + 14} ${y + 5} L${x + 19} ${y + 27} L${x} ${y + 15} L${x - 19} ${y + 27} L${x - 14} ${y + 5} L${x - 30} ${y - 9} L${x - 9} ${y - 10} Z`}
           />
         ))}
       </g>
@@ -209,7 +211,7 @@ function HairBackPlaceholder({ id, color }: { id: string; color: string }) {
   }
   if (id === 'hair-buns') {
     return (
-      <g fill={color} stroke={INK} strokeWidth="9">
+      <g fill={color} stroke={INK} strokeWidth="8">
         <circle cx="408" cy="135" r="54" />
         <circle cx="672" cy="135" r="54" />
         <ellipse cx="540" cy="215" rx="135" ry="125" />
@@ -222,7 +224,7 @@ function HairBackPlaceholder({ id, color }: { id: string; color: string }) {
       [420, 330, 50], [660, 330, 50], [470, 120, 56], [610, 120, 56], [540, 108, 60],
     ];
     return (
-      <g fill={color} stroke={INK} strokeWidth="9">
+      <g fill={color} stroke={INK} strokeWidth="8">
         {puffs.map(([cx, cy, r], i) => (
           <circle key={i} cx={cx} cy={cy} r={r} />
         ))}
@@ -231,13 +233,13 @@ function HairBackPlaceholder({ id, color }: { id: string; color: string }) {
   }
   if (id === 'hair-short') {
     return (
-      <ellipse cx="540" cy="200" rx="130" ry="118" fill={color} stroke={INK} strokeWidth="9" />
+      <ellipse cx="540" cy="200" rx="130" ry="118" fill={color} stroke={INK} strokeWidth="8" />
     );
   }
-  // hair-bob
+  // hair-bob: melena Julieta con puntas hacia afuera
   return (
     <path
-      d="M402 225 C388 300, 396 368, 434 392 C480 412, 600 412, 646 392 C684 368, 692 300, 678 225 C662 115, 418 115, 402 225 Z"
+      d="M404 222 C390 300, 392 360, 372 414 C396 404, 418 410, 436 400 C486 414, 594 414, 644 400 C662 410, 686 404, 710 414 C688 360, 690 300, 676 222 C660 104, 420 104, 404 222 Z"
       fill={color}
       stroke={INK}
       strokeWidth="9"
@@ -250,8 +252,8 @@ function FullBodyPlaceholder({ id, skinColor }: { id: string; skinColor: string 
   return (
     <g>
       {/* Piernas */}
-      <rect x="476" y="615" width="46" height="315" rx="22" fill={skinColor} stroke={INK} strokeWidth="9" />
-      <rect x="558" y="615" width="46" height="315" rx="22" fill={skinColor} stroke={INK} strokeWidth="9" />
+      <rect x="476" y="615" width="46" height="315" rx="22" fill={skinColor} stroke={INK} strokeWidth="8" />
+      <rect x="558" y="615" width="46" height="315" rx="22" fill={skinColor} stroke={INK} strokeWidth="8" />
 
       {/* Brazos y manos */}
       <path
@@ -281,39 +283,39 @@ function FullBodyPlaceholder({ id, skinColor }: { id: string; skinColor: string 
       />
 
       {/* Cuello */}
-      <rect x="514" y="346" width="52" height="68" rx="22" fill={skinColor} stroke={INK} strokeWidth="9" />
+      <rect x="514" y="346" width="52" height="68" rx="22" fill={skinColor} stroke={INK} strokeWidth="8" />
 
       {/* Orejas */}
-      <ellipse cx="426" cy="252" rx="18" ry="25" fill={skinColor} stroke={INK} strokeWidth="9" />
-      <ellipse cx="654" cy="252" rx="18" ry="25" fill={skinColor} stroke={INK} strokeWidth="9" />
+      <ellipse cx="426" cy="252" rx="18" ry="25" fill={skinColor} stroke={INK} strokeWidth="8" />
+      <ellipse cx="654" cy="252" rx="18" ry="25" fill={skinColor} stroke={INK} strokeWidth="8" />
 
       {/* Cabeza */}
-      <ellipse cx="540" cy="245" rx="114" ry="120" fill={skinColor} stroke={INK} strokeWidth="9" />
+      <ellipse cx="540" cy="245" rx="114" ry="120" fill={skinColor} stroke={INK} strokeWidth="8" />
 
-      {/* Rubor mejillas */}
-      <ellipse cx="468" cy="276" rx="22" ry="13" fill="#eb8b82" fillOpacity="0.48" />
-      <ellipse cx="612" cy="276" rx="22" ry="13" fill="#eb8b82" fillOpacity="0.48" />
+      {/* Rubor mejillas (rosa Julieta) */}
+      <ellipse cx="472" cy="282" rx="25" ry="14" fill="#f39aab" fillOpacity="0.62" />
+      <ellipse cx="608" cy="282" rx="25" ry="14" fill="#f39aab" fillOpacity="0.62" />
 
       {id === 'skin-freckles' && (
-        <g fill="#9e5a44" fillOpacity="0.58">
-          <circle cx="458" cy="272" r="3" />
-          <circle cx="472" cy="280" r="3" />
-          <circle cx="482" cy="270" r="2.8" />
-          <circle cx="600" cy="270" r="2.8" />
-          <circle cx="612" cy="280" r="3" />
-          <circle cx="624" cy="272" r="3" />
+        <g fill={INK} fillOpacity="0.62">
+          <circle cx="462" cy="280" r="3" />
+          <circle cx="474" cy="288" r="3" />
+          <circle cx="484" cy="278" r="3" />
+          <circle cx="596" cy="278" r="3" />
+          <circle cx="606" cy="288" r="3" />
+          <circle cx="618" cy="280" r="3" />
         </g>
       )}
 
       {id === 'skin-hearts' && (
         <path
           d="M614 275 C614 268, 623 265, 626 271 C629 265, 638 268, 638 275 C638 283, 626 290, 626 290 C626 290, 614 283, 614 275 Z"
-          fill="#d96b52"
+          fill={RED}
         />
       )}
 
-      {/* Naricita */}
-      <path d="M536 258 C533 268, 539 273, 545 270" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+      {/* Naricita mínima */}
+      <path d="M538 266 L542 266" stroke={INK} strokeWidth="6" strokeLinecap="round" />
     </g>
   );
 }
@@ -323,21 +325,21 @@ function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
     return (
       <g>
         {/* Calcetines cortos */}
-        <rect x="476" y="888" width="46" height="40" fill="#fffdf9" stroke={INK} strokeWidth="8" />
-        <rect x="558" y="888" width="46" height="40" fill="#fffdf9" stroke={INK} strokeWidth="8" />
+        <rect x="476" y="888" width="46" height="40" fill="#fffdfa" stroke={INK} strokeWidth="8" />
+        <rect x="558" y="888" width="46" height="40" fill="#fffdfa" stroke={INK} strokeWidth="8" />
         {/* Zapatilla izquierda */}
-        <path d="M452 932 C452 912, 524 912, 526 932 L526 972 C526 984, 444 986, 444 970 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
-        <rect x="444" y="968" width="82" height="16" rx="6" fill="#fffdf9" stroke={INK} strokeWidth="7" />
+        <path d="M452 932 C452 912, 524 912, 526 932 L526 972 C526 984, 444 986, 444 970 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <rect x="444" y="968" width="82" height="16" rx="6" fill="#fffdfa" stroke={INK} strokeWidth="7" />
         {/* Zapatilla derecha */}
-        <path d="M554 932 C556 912, 628 912, 628 932 L636 970 C636 986, 554 984, 554 972 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
-        <rect x="554" y="968" width="82" height="16" rx="6" fill="#fffdf9" stroke={INK} strokeWidth="7" />
+        <path d="M554 932 C556 912, 628 912, 628 932 L636 970 C636 986, 554 984, 554 972 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <rect x="554" y="968" width="82" height="16" rx="6" fill="#fffdfa" stroke={INK} strokeWidth="7" />
       </g>
     );
   }
 
   if (id === 'shoes-boots') {
     return (
-      <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+      <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
         <path d="M472 858 L526 858 L526 978 L446 978 C446 948, 472 938, 472 918 Z" />
         <path d="M554 858 L608 858 L608 918 C608 938, 634 948, 634 978 L554 978 Z" />
       </g>
@@ -349,10 +351,10 @@ function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
       <g>
         <rect x="476" y="886" width="46" height="42" fill="#f5ede0" stroke={INK} strokeWidth="8" />
         <rect x="558" y="886" width="46" height="42" fill="#f5ede0" stroke={INK} strokeWidth="8" />
-        <path d="M450 936 C456 920, 524 920, 526 940 L526 978 L446 978 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
-        <path d="M554 940 C556 920, 624 920, 630 936 L634 978 L554 978 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
-        <line x1="468" y1="948" x2="508" y2="948" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
-        <line x1="572" y1="948" x2="612" y2="948" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
+        <path d="M450 936 C456 920, 524 920, 526 940 L526 978 L446 978 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <path d="M554 940 C556 920, 624 920, 630 936 L634 978 L554 978 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <line x1="468" y1="948" x2="508" y2="948" stroke="#fffdfa" strokeWidth="6" strokeLinecap="round" />
+        <line x1="572" y1="948" x2="612" y2="948" stroke="#fffdfa" strokeWidth="6" strokeLinecap="round" />
       </g>
     );
   }
@@ -361,11 +363,11 @@ function ShoesPlaceholder({ id, color }: { id: string; color: string }) {
   return (
     <g>
       {/* Calcetines altos blancos */}
-      <rect x="476" y="852" width="46" height="78" fill="#fffdf9" stroke={INK} strokeWidth="8" />
-      <rect x="558" y="852" width="46" height="78" fill="#fffdf9" stroke={INK} strokeWidth="8" />
+      <rect x="476" y="852" width="46" height="78" fill="#fffdfa" stroke={INK} strokeWidth="8" />
+      <rect x="558" y="852" width="46" height="78" fill="#fffdfa" stroke={INK} strokeWidth="8" />
       {/* Zapatos Mary Jane */}
-      <path d="M450 946 C454 924, 524 924, 526 946 L526 980 L446 980 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
-      <path d="M554 946 C556 924, 626 924, 630 946 L634 980 L554 980 Z" fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+      <path d="M450 946 C454 924, 524 924, 526 946 L526 980 L446 980 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+      <path d="M554 946 C556 924, 626 924, 630 946 L634 980 L554 980 Z" fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
       {/* Correa */}
       <line x1="472" y1="934" x2="522" y2="934" stroke={INK} strokeWidth="8" strokeLinecap="round" />
       <line x1="558" y1="934" x2="608" y2="934" stroke={INK} strokeWidth="8" strokeLinecap="round" />
@@ -393,7 +395,7 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
 
   if (id === 'bottom-wide') {
     return (
-      <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+      <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
         <path d="M464 595 L616 595 L642 912 L552 912 L540 706 L528 912 L438 912 Z" />
         <line x1="468" y1="628" x2="612" y2="628" stroke={INK} strokeOpacity="0.28" strokeWidth="6" />
       </g>
@@ -402,7 +404,7 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
 
   if (id === 'bottom-dress') {
     return (
-      <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+      <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
         <rect x="478" y="405" width="24" height="100" rx="8" />
         <rect x="578" y="405" width="24" height="100" rx="8" />
         <path d="M466 495 L614 495 L666 792 C600 810, 480 810, 414 792 Z" />
@@ -413,8 +415,8 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'bottom-overall') {
     return (
       <g>
-        <rect x="480" y="406" width="24" height="110" rx="8" fill={color} stroke={INK} strokeWidth="9" />
-        <rect x="576" y="406" width="24" height="110" rx="8" fill={color} stroke={INK} strokeWidth="9" />
+        <rect x="480" y="406" width="24" height="110" rx="8" fill={color} stroke={INK} strokeWidth="8" />
+        <rect x="576" y="406" width="24" height="110" rx="8" fill={color} stroke={INK} strokeWidth="8" />
         <path
           d="M472 505 L608 505 L622 908 L552 908 L540 715 L528 908 L458 908 Z"
           fill={color}
@@ -431,7 +433,7 @@ function BottomPlaceholder({ id, color }: { id: string; color: string }) {
 
   // bottom-pants (pantalon recto)
   return (
-    <g fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round">
+    <g fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round">
       <path d="M466 595 L614 595 L622 906 L552 906 L540 712 L528 906 L458 906 Z" />
       <line x1="468" y1="628" x2="612" y2="628" stroke={INK} strokeOpacity="0.25" strokeWidth="6" />
     </g>
@@ -443,10 +445,37 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
   const baseBody =
     'M452 406 C495 424, 585 424, 628 406 L678 552 L636 566 L618 492 L620 612 L460 612 L462 492 L444 566 L402 552 Z';
 
+  if (id === 'top-hearts') {
+    const hearts = [
+      [478, 448], [540, 440], [602, 448], [458, 500], [520, 492], [582, 500],
+      [638, 506], [478, 552], [540, 546], [602, 552], [500, 598], [580, 598],
+    ];
+    return (
+      <g>
+        <path d={baseBody} fill="#fffdfa" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <clipPath id={clipId}>
+          <path d={baseBody} />
+        </clipPath>
+        <g clipPath={`url(#${clipId})`} fill={color}>
+          {hearts.map(([x, y]) => (
+            <path
+              key={`${x}-${y}`}
+              d={`M${x} ${y + 9} C${x - 13} ${y + 1}, ${x - 12} ${y - 10}, ${x - 5} ${y - 10} C${x - 1} ${y - 10}, ${x} ${y - 6}, ${x} ${y - 6} C${x} ${y - 6}, ${x + 1} ${y - 10}, ${x + 5} ${y - 10} C${x + 12} ${y - 10}, ${x + 13} ${y + 1}, ${x} ${y + 9} Z`}
+            />
+          ))}
+        </g>
+        <path d={baseBody} fill="none" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        {/* Cuello camisero */}
+        <path d="M498 404 L540 444 L520 456 Z M582 404 L540 444 L560 456 Z" fill="#fffdfa" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+        <line x1="540" y1="446" x2="540" y2="612" stroke={INK} strokeWidth="5" />
+      </g>
+    );
+  }
+
   if (id === 'top-stripes') {
     return (
       <g>
-        <path d={baseBody} fill="#fffaf3" stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <path d={baseBody} fill="#fffaf3" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         <clipPath id={clipId}>
           <path d={baseBody} />
         </clipPath>
@@ -455,7 +484,7 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
             <rect key={y} x="390" y={y} width="300" height="16" fill={color} />
           ))}
         </g>
-        <path d={baseBody} fill="none" stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <path d={baseBody} fill="none" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
       </g>
     );
   }
@@ -463,12 +492,12 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'top-cardigan') {
     return (
       <g>
-        <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
-        <path d="M510 412 L540 488 L570 412 Z" fill="#fffdf9" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+        <path d="M510 412 L540 488 L570 412 Z" fill="#fffdfa" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         <line x1="540" y1="488" x2="540" y2="612" stroke={INK} strokeWidth="8" />
-        <circle cx="526" cy="518" r="6" fill="#fffdf9" stroke={INK} strokeWidth="4" />
-        <circle cx="526" cy="554" r="6" fill="#fffdf9" stroke={INK} strokeWidth="4" />
-        <circle cx="526" cy="590" r="6" fill="#fffdf9" stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="518" r="6" fill="#fffdfa" stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="554" r="6" fill="#fffdfa" stroke={INK} strokeWidth="4" />
+        <circle cx="526" cy="590" r="6" fill="#fffdfa" stroke={INK} strokeWidth="4" />
       </g>
     );
   }
@@ -476,11 +505,11 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'top-blouse') {
     return (
       <g>
-        <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         {/* Cuello bobo blanco */}
         <path
           d="M506 404 C480 426, 488 462, 536 446 C588 462, 600 426, 574 404 Z"
-          fill="#fffdf9"
+          fill="#fffdfa"
           stroke={INK}
           strokeWidth="8"
           strokeLinejoin="round"
@@ -492,11 +521,11 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'top-hoodie') {
     return (
       <g>
-        <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
+        <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
         {/* Capucha + bolsillo canguro */}
         <path d="M492 406 C508 446, 572 446, 588 406" fill="none" stroke={INK} strokeWidth="8" />
-        <line x1="522" y1="436" x2="522" y2="486" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
-        <line x1="558" y1="436" x2="558" y2="486" stroke="#fffdf9" strokeWidth="6" strokeLinecap="round" />
+        <line x1="522" y1="436" x2="522" y2="486" stroke="#fffdfa" strokeWidth="6" strokeLinecap="round" />
+        <line x1="558" y1="436" x2="558" y2="486" stroke="#fffdfa" strokeWidth="6" strokeLinecap="round" />
         <path d="M494 548 L586 548 L596 594 L484 594 Z" fill={color} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
       </g>
     );
@@ -505,8 +534,8 @@ function TopPlaceholder({ id, color }: { id: string; color: string }) {
   // top-sweater (chaleco cuello alto)
   return (
     <g>
-      <path d={baseBody} fill={color} stroke={INK} strokeWidth="9" strokeLinejoin="round" />
-      <rect x="502" y="378" width="76" height="44" rx="14" fill={color} stroke={INK} strokeWidth="9" />
+      <path d={baseBody} fill={color} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+      <rect x="502" y="378" width="76" height="44" rx="14" fill={color} stroke={INK} strokeWidth="8" />
       <line x1="524" y1="384" x2="524" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
       <line x1="540" y1="384" x2="540" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
       <line x1="556" y1="384" x2="556" y2="416" stroke={INK} strokeOpacity="0.28" strokeWidth="5" />
@@ -544,20 +573,28 @@ function EyesPlaceholder({ id }: { id: string }) {
       </g>
     );
   }
+  // eyes-classic: ojitos ovalados con cejita, como Julieta
   return (
     <g>
-      <circle cx="492" cy="244" r="10.5" fill={INK} />
-      <circle cx="488" cy="240" r="3" fill="#ffffff" />
-      <circle cx="588" cy="244" r="10.5" fill={INK} />
-      <circle cx="584" cy="240" r="3" fill="#ffffff" />
+      <ellipse cx="494" cy="246" rx="8.5" ry="13" fill={INK} />
+      <ellipse cx="586" cy="246" rx="8.5" ry="13" fill={INK} />
+      <path d="M572 214 Q586 204 600 212" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
     </g>
   );
 }
 
 function MouthPlaceholder({ id }: { id: string }) {
+  if (id === 'mouth-cherry') {
+    return (
+      <g>
+        <ellipse cx="540" cy="304" rx="15" ry="11" fill={RED} stroke={INK} strokeWidth="5" />
+        <path d="M527 304 Q540 308 553 304" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+      </g>
+    );
+  }
   if (id === 'mouth-laugh') {
     return (
-      <path d="M512 292 Q540 330 568 292 Z" fill="#d96b52" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+      <path d="M512 292 Q540 330 568 292 Z" fill={RED} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
     );
   }
   if (id === 'mouth-cat') {
@@ -585,7 +622,7 @@ function HairFrontPlaceholder({ id, color }: { id: string; color: string }) {
   }
   if (id === 'hair-curly') {
     return (
-      <g fill={color} stroke={INK} strokeWidth="9">
+      <g fill={color} stroke={INK} strokeWidth="8">
         <circle cx="464" cy="158" r="40" />
         <circle cx="516" cy="146" r="42" />
         <circle cx="570" cy="146" r="42" />
@@ -593,9 +630,10 @@ function HairFrontPlaceholder({ id, color }: { id: string; color: string }) {
       </g>
     );
   }
+  // hair-bob: flequillo lateral de Julieta
   return (
     <path
-      d="M424 226 C428 115, 652 115, 656 226 C622 198, 578 184, 540 166 C502 184, 458 198, 424 226 Z"
+      d="M420 246 C410 140, 476 108, 548 108 C622 108, 668 150, 660 238 C646 206, 626 186, 600 172 C566 206, 492 236, 420 246 Z"
       fill={color}
       stroke={INK}
       strokeWidth="9"
@@ -607,6 +645,17 @@ function HairFrontPlaceholder({ id, color }: { id: string; color: string }) {
 function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
   if (id === 'acc-none') return null;
 
+  if (id === 'acc-bow') {
+    return (
+      <g transform="translate(636 150) rotate(18)" stroke={INK} strokeWidth="6" strokeLinejoin="round">
+        <path d="M0 0 L-44 -26 C-54 -6, -54 10, -44 28 Z" fill={color} />
+        <path d="M0 0 L44 -26 C54 -6, 54 10, 44 28 Z" fill={color} />
+        <path d="M-6 4 L-22 46 M6 4 L20 46" fill="none" strokeLinecap="round" />
+        <circle cx="0" cy="0" r="11" fill={color} />
+      </g>
+    );
+  }
+
   if (id === 'acc-tote') {
     return (
       <g>
@@ -615,7 +664,7 @@ function AccessoryPlaceholder({ id, color }: { id: string; color: string }) {
         {/* Bolsa tote */}
         <path
           d="M622 548 L718 548 L728 666 C728 676, 720 684, 710 684 L630 684 C620 684, 612 676, 612 666 Z"
-          fill="#fffdf9"
+          fill="#fffdfa"
           stroke={INK}
           strokeWidth="8"
           strokeLinejoin="round"

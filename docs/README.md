@@ -12,6 +12,8 @@ Esta carpeta centraliza las decisiones de producto, diseño UX, narrativa, gamif
    Cómo trasladar el espíritu de las agendas y diarios de Julieta a la experiencia digital: ficha tipo página de diario, looks del día, álbum personal y puente físico-digital con QR en agendas.
 4. **[04 - Decisiones de arquitectura (ADRs)](./04-decisiones-arquitectura.md)**
    Justificación del stack (`React + TypeScript + Vite + Tailwind + Zustand`), estrategia de composición por capas y transición sin fricción desde el mockup base a las ilustraciones finales.
+5. **[05 - Identidad visual rojo y negro](./05-identidad-visual-julieta.md)**
+   Tokens, tipografías y elementos de marca del refresh inspirado en la Julieta real (tapa de agenda, papel cuadriculado, stickers y exportaciones).
 
 ## Configuración para Devin
 

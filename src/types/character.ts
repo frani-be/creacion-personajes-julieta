@@ -57,7 +57,7 @@ export type ExportFormat = 'avatar' | 'story' | 'print';
 
 export type SceneTemplateId = 'solo' | 'selfie-julieta' | 'amigos' | 'cafe-julieta';
 
-export type ScenarioId = 'cafeteria' | 'parque' | 'escritorio' | 'atardecer' | 'lluvia';
+export type ScenarioId = 'escritorio' | 'balcon' | 'cafeteria' | 'parque' | 'atardecer' | 'lluvia';
 
 export interface SceneTemplate {
   id: SceneTemplateId;

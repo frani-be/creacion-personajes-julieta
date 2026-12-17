@@ -9,7 +9,7 @@ interface CategoryTabsProps {
 export function CategoryTabs({ active, onSelect }: CategoryTabsProps) {
   return (
     <div
-      className="flex gap-2 overflow-x-auto pb-1"
+      className="flex gap-2 no-scrollbar overflow-x-auto pb-1"
       role="tablist"
       aria-label="Categorías de personalización"
     >
@@ -22,10 +22,10 @@ export function CategoryTabs({ active, onSelect }: CategoryTabsProps) {
             role="tab"
             aria-selected={isActive}
             onClick={() => onSelect(cat.id)}
-            className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition cursor-pointer ${
+            className={`shrink-0 rounded-full border-2 px-4 py-2 text-sm font-medium transition cursor-pointer ${
               isActive
-                ? 'border-[#d96b52] bg-[#d96b52] text-white shadow-xs'
-                : 'border-[#e9dfd2] bg-[#fffdf9] text-[#52433c] hover:border-[#d4c3b0] hover:bg-[#f6efe4]'
+                ? 'border-[#1d1a1a] bg-[#e3173a] text-white shadow-[2px_2px_0_#1d1a1a]'
+                : 'border-[#ecd9d6] bg-[#fffdfa] text-[#3d3735] hover:border-[#1d1a1a] hover:bg-[#fdf0f1]'
             }`}
           >
             {cat.label}

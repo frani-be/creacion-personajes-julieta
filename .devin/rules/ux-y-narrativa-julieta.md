@@ -8,7 +8,7 @@ alwaysApply: true
 ## 1. Estética y narrativa editorial
 
 - El juego debe sentirse como **una página ilustrada de las agendas y diarios de Florencia Olivos**, no como un formulario técnico ni un configurador frío.
-- Usar tipografía editorial en títulos (`Fraunces` o la tipografía oficial que entregue Florencia) combinada con sans-serif legible en controles (`DM Sans`), sobre fondos de papel cálido y trazos suaves en tinta oscura (nunca negro puro `#000000`).
+- Identidad visual **rojo y negro** basada en la Julieta real de Florencia Olivos (ver `docs/05-identidad-visual-julieta.md`): Rojo Julieta `#e3173a` para acciones y marca, negro tinta `#1d1a1a` para trazos y sombras tipo sticker, papel cuadriculado de agenda y rosa rubor en detalles. Tipografías: `Caveat Brush` (logotipo provisorio), `Playfair Display` (títulos), `Patrick Hand` (anotaciones) y `DM Sans` (controles).
 - El copy combina la estética cozy e ilustrada del Universo Julieta con una voz editorial de moda chilena en español chic (referente: **Cranberry Chic Magazine**): usar español elegante y cercano, incorporando solo términos de moda ya naturalizados como `Tops`, `Bottoms`, `Look` y `Mood`, sin recargar de inglés.
 - En escenas grupales y fotos finales, **Julieta lleva siempre pelo negro** como rasgo reconocible del personaje.
 - **Nunca usar guion largo (`—`)** en ningún texto de interfaz, documentación ni copy del proyecto; usar comas, puntos o dos puntos.

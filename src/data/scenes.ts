@@ -34,21 +34,27 @@ export const SCENE_TEMPLATES: SceneTemplate[] = [
 export const SCENARIOS: ScenarioOption[] = [
   {
     id: 'escritorio',
-    label: 'Estudio y agenda',
-    bgHex: '#f8efe2',
-    accentHex: '#d96b52',
+    label: 'Página de agenda',
+    bgHex: '#fffaf5',
+    accentHex: '#e3173a',
+  },
+  {
+    id: 'balcon',
+    label: 'Noche de balcón',
+    bgHex: '#263566',
+    accentHex: '#f6d77a',
   },
   {
     id: 'cafeteria',
     label: 'Cafetería de barrio',
-    bgHex: '#f6e4d2',
-    accentHex: '#b86843',
+    bgHex: '#fbe9e4',
+    accentHex: '#e3173a',
   },
   {
     id: 'parque',
-    label: 'Picnic en el parque',
-    bgHex: '#e4f0e3',
-    accentHex: '#6f9470',
+    label: 'Bajo el cerezo',
+    bgHex: '#d9e7f6',
+    accentHex: '#f39bb0',
   },
   {
     id: 'atardecer',
@@ -64,20 +70,72 @@ export const SCENARIOS: ScenarioOption[] = [
   },
 ];
 
-/** Julieta (pelo negro caracteristico, placeholder reemplazable por arte oficial de Florencia) */
+/** Julieta en rojo y negro (pelo negro característico, placeholder reemplazable por arte oficial de Florencia) */
 export const JULIETA_CHARACTER: CharacterSelection = {
   name: 'Julieta',
-  mood: 'Café y agenda abierta',
+  mood: 'Sigue adelante',
+  items: {
+    top: 'top-hearts',
+    bottom: 'bottom-skirt',
+    shoes: 'shoes-boots',
+    accessory: 'acc-none',
+    hair: 'hair-bob',
+    eyes: 'eyes-classic',
+    mouth: 'mouth-cherry',
+    skin: 'skin-freckles',
+    background: 'bg-grid',
+  },
+  colors: {
+    background: 'transparent',
+    skin: SKIN_PALETTE[0].hex,
+    hair: HAIR_PALETTE[0].hex,
+    top: TOP_PALETTE[0].hex,
+    bottom: BOTTOM_PALETTE[0].hex,
+    shoes: SHOES_PALETTE[0].hex,
+    accessory: ACCESSORY_PALETTE[0].hex,
+  },
+};
+
+/** Ale, mejor amiga de Julieta con pelo rojo (placeholder) */
+export const FRIEND_ONE_CHARACTER: CharacterSelection = {
+  name: 'Ale',
+  mood: 'Look sin esfuerzo',
   items: {
     top: 'top-stripes',
-    bottom: 'bottom-skirt',
-    shoes: 'shoes-maryjane',
-    accessory: 'acc-beret',
-    hair: 'hair-bob',
+    bottom: 'bottom-wide',
+    shoes: 'shoes-sneakers',
+    accessory: 'acc-none',
+    hair: 'hair-long',
+    eyes: 'eyes-classic',
+    mouth: 'mouth-smile',
+    skin: 'skin-soft',
+    background: 'bg-grid',
+  },
+  colors: {
+    background: 'transparent',
+    skin: SKIN_PALETTE[0].hex,
+    hair: HAIR_PALETTE[3].hex,
+    top: TOP_PALETTE[2].hex,
+    bottom: BOTTOM_PALETTE[1].hex,
+    shoes: SHOES_PALETTE[2].hex,
+    accessory: ACCESSORY_PALETTE[0].hex,
+  },
+};
+
+/** Max, amigo de Julieta de pelo negro despeinado (placeholder) */
+export const FRIEND_TWO_CHARACTER: CharacterSelection = {
+  name: 'Max',
+  mood: 'Café para funcionar',
+  items: {
+    top: 'top-hoodie',
+    bottom: 'bottom-pants',
+    shoes: 'shoes-sneakers',
+    accessory: 'acc-none',
+    hair: 'hair-short',
     eyes: 'eyes-happy',
     mouth: 'mouth-smile',
-    skin: 'skin-freckles',
-    background: 'bg-dots',
+    skin: 'skin-soft',
+    background: 'bg-grid',
   },
   colors: {
     background: 'transparent',
@@ -87,57 +145,5 @@ export const JULIETA_CHARACTER: CharacterSelection = {
     bottom: BOTTOM_PALETTE[0].hex,
     shoes: SHOES_PALETTE[1].hex,
     accessory: ACCESSORY_PALETTE[1].hex,
-  },
-};
-
-/** Amiga 1 del universo (placeholder) */
-export const FRIEND_ONE_CHARACTER: CharacterSelection = {
-  name: 'Sofi',
-  mood: 'Look sin esfuerzo',
-  items: {
-    top: 'top-blouse',
-    bottom: 'bottom-overall',
-    shoes: 'shoes-sneakers',
-    accessory: 'acc-glasses',
-    hair: 'hair-curly',
-    eyes: 'eyes-classic',
-    mouth: 'mouth-laugh',
-    skin: 'skin-soft',
-    background: 'bg-dots',
-  },
-  colors: {
-    background: 'transparent',
-    skin: SKIN_PALETTE[4].hex,
-    hair: HAIR_PALETTE[1].hex,
-    top: TOP_PALETTE[3].hex,
-    bottom: BOTTOM_PALETTE[2].hex,
-    shoes: SHOES_PALETTE[2].hex,
-    accessory: ACCESSORY_PALETTE[0].hex,
-  },
-};
-
-/** Amigo 2 del universo (placeholder) */
-export const FRIEND_TWO_CHARACTER: CharacterSelection = {
-  name: 'Mateo',
-  mood: 'Tarde de paseo',
-  items: {
-    top: 'top-hoodie',
-    bottom: 'bottom-pants',
-    shoes: 'shoes-boots',
-    accessory: 'acc-scarf',
-    hair: 'hair-short',
-    eyes: 'eyes-wink',
-    mouth: 'mouth-cat',
-    skin: 'skin-hearts',
-    background: 'bg-dots',
-  },
-  colors: {
-    background: 'transparent',
-    skin: SKIN_PALETTE[2].hex,
-    hair: HAIR_PALETTE[2].hex,
-    top: TOP_PALETTE[2].hex,
-    bottom: BOTTOM_PALETTE[5].hex,
-    shoes: SHOES_PALETTE[3].hex,
-    accessory: ACCESSORY_PALETTE[2].hex,
   },
 };

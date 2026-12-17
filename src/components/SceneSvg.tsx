@@ -15,7 +15,8 @@ interface SceneSvgProps {
   className?: string;
 }
 
-const INK = '#352824';
+const INK = '#1d1a1a';
+const RED = '#e3173a';
 
 export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneSvg(
   { selection, sceneTemplate, scenario, className },
@@ -70,7 +71,7 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
               height="1008"
               rx="28"
               fill="none"
-              stroke="#fffdf9"
+              stroke="#fffdfa"
               strokeWidth="26"
             />
             <rect
@@ -86,29 +87,17 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
             />
             {/* Sticker corazon arriba derecha */}
             <g transform="translate(890 108) rotate(12)">
-              <circle cx="0" cy="0" r="48" fill="#fffdf9" stroke={INK} strokeWidth="6" />
+              <circle cx="0" cy="0" r="48" fill="#fffdfa" stroke={INK} strokeWidth="6" />
               <path
                 d="M0 18 C-24 2, -26 -18, -10 -20 C-2 -21, 0 -12, 0 -12 C0 -12, 2 -21, 10 -20 C26 -18, 24 2, 0 18 Z"
-                fill="#d96b52"
+                fill={RED}
                 stroke={INK}
                 strokeWidth="5"
               />
             </g>
-            {/* Etiqueta Julieta */}
-            <g transform="translate(105 96) rotate(-5)">
-              <rect x="0" y="0" width="215" height="56" rx="28" fill="#fffdf9" stroke={INK} strokeWidth="5" />
-              <text
-                x="107"
-                y="36"
-                textAnchor="middle"
-                fill={INK}
-                fontFamily="Georgia, serif"
-                fontSize="25"
-                fontWeight="700"
-              >
-                Selfie + Julieta
-              </text>
-            </g>
+            {/* Cinta washi roja */}
+            <rect x="90" y="60" width="240" height="54" rx="4" transform="rotate(-8 210 87)" fill={RED} fillOpacity="0.9" stroke={INK} strokeWidth="4" />
+            <Star x={190} y={960} r={30} fill={RED} rotate={-10} />
           </g>
         </g>
       )}
@@ -131,10 +120,11 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
           {/* Guirnalda superior de celebracion */}
           <g stroke={INK} strokeWidth="6" fill="none">
             <path d="M0 95 Q270 175 540 120 Q810 175 1080 95" />
-            <polygon points="150,132 195,140 165,182" fill="#e2b14d" />
-            <polygon points="340,144 385,138 368,184" fill="#d96b52" />
-            <polygon points="695,138 740,144 712,184" fill="#88a487" />
-            <polygon points="885,140 930,132 915,182" fill="#de8798" />
+            <polygon points="150,132 195,140 165,182" fill={RED} />
+            <polygon points="340,144 385,138 368,184" fill="#fffdfa" />
+            <polygon points="520,128 560,128 540,172" fill={INK} />
+            <polygon points="695,138 740,144 712,184" fill="#f39bb0" />
+            <polygon points="885,140 930,132 915,182" fill={RED} />
           </g>
         </g>
       )}
@@ -151,15 +141,17 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
           </svg>
           {/* Mesita baja de cafe al centro para que se vean los outfits */}
           <g id="cafe-table">
-            <rect x="330" y="838" width="420" height="34" rx="14" fill="#d9b48f" stroke={INK} strokeWidth="8" />
-            <rect x="368" y="872" width="22" height="120" rx="8" fill="#c79b71" stroke={INK} strokeWidth="8" />
-            <rect x="690" y="872" width="22" height="120" rx="8" fill="#c79b71" stroke={INK} strokeWidth="8" />
+            <rect x="330" y="838" width="420" height="34" rx="14" fill={INK} stroke={INK} strokeWidth="8" />
+            <rect x="368" y="872" width="22" height="120" rx="8" fill={INK} stroke={INK} strokeWidth="8" />
+            <rect x="690" y="872" width="22" height="120" rx="8" fill={INK} stroke={INK} strokeWidth="8" />
             {/* Agenda abierta */}
-            <path d="M475 796 L540 788 L540 842 L470 846 Z" fill="#fffdf9" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
-            <path d="M605 796 L540 788 L540 842 L610 846 Z" fill="#fffdf9" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+            <path d="M475 796 L540 788 L540 842 L470 846 Z" fill="#fffdfa" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+            <path d="M605 796 L540 788 L540 842 L610 846 Z" fill="#fffdfa" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
             {/* Tazas */}
-            <rect x="380" y="790" width="54" height="48" rx="12" fill="#d96b52" stroke={INK} strokeWidth="7" />
-            <rect x="646" y="790" width="54" height="48" rx="12" fill="#88a487" stroke={INK} strokeWidth="7" />
+            <rect x="380" y="790" width="54" height="48" rx="12" fill={RED} stroke={INK} strokeWidth="7" />
+            <rect x="646" y="790" width="54" height="48" rx="12" fill="#fffdfa" stroke={INK} strokeWidth="7" />
+            <circle cx="662" cy="806" r="5" fill={RED} />
+            <circle cx="684" cy="822" r="5" fill={RED} />
           </g>
         </g>
       )}
@@ -170,7 +162,82 @@ export const SceneSvg = forwardRef<SVGSVGElement, SceneSvgProps>(function SceneS
   );
 });
 
+function Star({ x, y, r, fill, rotate = 0 }: { x: number; y: number; r: number; fill: string; rotate?: number }) {
+  const pts = Array.from({ length: 10 }, (_, i) => {
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    const rad = i % 2 === 0 ? r : r * 0.45;
+    return `${(x + Math.cos(a) * rad).toFixed(1)},${(y + Math.sin(a) * rad).toFixed(1)}`;
+  }).join(' ');
+  return <polygon points={pts} fill={fill} transform={`rotate(${rotate} ${x} ${y})`} stroke={INK} strokeWidth="4" strokeLinejoin="round" />;
+}
+
+function Blossom({ x, y, r }: { x: number; y: number; r: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {[0, 72, 144, 216, 288].map((deg) => (
+        <ellipse key={deg} cx="0" cy={-r * 0.8} rx={r * 0.55} ry={r * 0.8} fill="#fde7ec" stroke={INK} strokeWidth="3" transform={`rotate(${deg})`} />
+      ))}
+      <circle r={r * 0.32} fill={RED} />
+    </g>
+  );
+}
+
 function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }) {
+  if (id === 'balcon') {
+    const bulbs = Array.from({ length: 11 }, (_, i) => {
+      const x = 40 + i * 100;
+      const y = 150 + Math.sin((i / 10) * Math.PI) * 70;
+      return [x, y];
+    });
+    return (
+      <g>
+        <circle cx="860" cy="250" r="70" fill="#f6e7b5" />
+        <circle cx="888" cy="236" r="62" fill="#263566" />
+        {[[180, 300], [420, 260], [700, 330], [960, 420], [110, 520], [560, 430]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="5" fill="#f6e7b5" />
+        ))}
+        <path d="M0 140 Q540 290 1080 140" fill="none" stroke="#0f1630" strokeWidth="5" />
+        {bulbs.map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y + 18} r="24" fill={accent} fillOpacity="0.25" />
+            <ellipse cx={x} cy={y + 18} rx="11" ry="14" fill={accent} stroke="#0f1630" strokeWidth="4" />
+          </g>
+        ))}
+        <rect x="0" y="880" width="1080" height="200" fill="#1a2550" />
+        <g stroke="#0f1630" strokeWidth="8">
+          <line x1="0" y1="880" x2="1080" y2="880" />
+          {Array.from({ length: 13 }, (_, i) => (
+            <line key={i} x1={i * 90} y1="880" x2={i * 90} y2="1080" />
+          ))}
+        </g>
+        <path d="M70 880 L90 800 L170 800 L190 880 Z" fill={RED} stroke={INK} strokeWidth="6" />
+        <path d="M130 800 C90 720, 70 680, 100 640 M130 800 C150 720, 190 690, 170 650" fill="none" stroke="#5f8a62" strokeWidth="8" strokeLinecap="round" />
+        <path d="M890 880 L905 815 L985 815 L1000 880 Z" fill="#fffdfa" stroke={INK} strokeWidth="6" />
+        <circle cx="945" cy="780" r="42" fill="#5f8a62" stroke={INK} strokeWidth="6" />
+      </g>
+    );
+  }
+
+  if (id === 'escritorio') {
+    const lines = [];
+    for (let i = 54; i < 1080; i += 54) {
+      lines.push(
+        <line key={`v-${i}`} x1={i} y1={0} x2={i} y2={1080} stroke={RED} strokeOpacity="0.16" strokeWidth="2.5" />,
+        <line key={`h-${i}`} x1={0} y1={i} x2={1080} y2={i} stroke={RED} strokeOpacity="0.16" strokeWidth="2.5" />
+      );
+    }
+    return (
+      <g>
+        {lines}
+        <rect x="-25" y="65" width="230" height="46" rx="4" transform="rotate(-24 90 88)" fill={RED} fillOpacity="0.85" />
+        <rect x="875" y="65" width="230" height="46" rx="4" transform="rotate(24 990 88)" fill="#f39bb0" fillOpacity="0.9" />
+        <Star x={120} y={420} r={30} fill={RED} rotate={-12} />
+        <Star x={960} y={360} r={24} fill="#fffdfa" rotate={14} />
+        <Star x={940} y={760} r={30} fill={RED} rotate={8} />
+      </g>
+    );
+  }
+
   if (id === 'cafeteria') {
     return (
       <g>
@@ -178,8 +245,9 @@ function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }
           <path
             key={idx}
             d={`M${idx * 120} 0 H${(idx + 1) * 120} V110 Q${idx * 120 + 60} 150 ${idx * 120} 110 Z`}
-            fill={idx % 2 === 0 ? accent : '#fff9f1'}
-            fillOpacity={idx % 2 === 0 ? '0.28' : '0.7'}
+            fill={idx % 2 === 0 ? accent : '#fffdfa'}
+            stroke={INK}
+            strokeWidth="5"
           />
         ))}
         <rect x="140" y="210" width="800" height="430" rx="36" fill="#fffdf8" fillOpacity="0.45" stroke={INK} strokeOpacity="0.14" strokeWidth="8" />
@@ -191,14 +259,12 @@ function ScenarioIllustration({ id, accent }: { id: ScenarioId; accent: string }
   if (id === 'parque') {
     return (
       <g>
-        <circle cx="845" cy="185" r="88" fill="#f7cf78" fillOpacity="0.6" />
-        <g fill="#ffffff" fillOpacity="0.72">
-          <ellipse cx="235" cy="195" rx="95" ry="42" />
-          <ellipse cx="290" cy="175" rx="68" ry="38" />
-          <ellipse cx="645" cy="245" rx="75" ry="32" />
-        </g>
-        <path d="M0 780 Q280 650 580 770 Q840 675 1080 760 L1080 1080 L0 1080 Z" fill="#9eb89b" fillOpacity="0.45" />
-        <path d="M0 860 Q360 760 720 865 Q910 815 1080 860 L1080 1080 L0 1080 Z" fill="#82a37f" fillOpacity="0.4" />
+        <path d="M-20 120 C200 160, 330 90, 520 140 C640 170, 760 110, 1100 60" fill="none" stroke="#3a2b2b" strokeWidth="22" strokeLinecap="round" />
+        <path d="M300 125 C330 200, 300 260, 340 300 M760 120 C800 180, 860 200, 900 260" fill="none" stroke="#3a2b2b" strokeWidth="12" strokeLinecap="round" />
+        {[[80, 130, 26], [190, 160, 22], [270, 110, 28], [340, 300, 24], [420, 150, 22], [560, 160, 28], [680, 130, 22], [790, 170, 26], [900, 260, 26], [960, 80, 24], [1030, 140, 22], [140, 70, 18]].map(([x, y, r], i) => (
+          <Blossom key={i} x={x} y={y} r={r} />
+        ))}
+        <path d="M0 860 Q360 780 720 865 Q910 820 1080 860 L1080 1080 L0 1080 Z" fill="#b9d3a8" stroke={INK} strokeWidth="5" />
       </g>
     );
   }

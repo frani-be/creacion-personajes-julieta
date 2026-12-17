@@ -1,27 +1,78 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Caveat Brush", "Comic Sans MS", cursive;
+  --font-hand: "Patrick Hand", "Comic Sans MS", cursive;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --color-paper: #fbf7f1;
-  --color-paper-card: #fffdf9;
-  --color-ink: #2f2622;
-  --color-ink-soft: #6e5f57;
-  --color-terracotta: #d96b52;
-  --color-terracotta-dark: #bc553d;
-  --color-blush: #f3c8be;
-  --color-sage: #9eb39d;
-  --color-line: #e9dfd2;
+  --color-paper: #fdf8f3;
+  --color-ink: #1d1a1a;
+  --color-ink-soft: #5d5552;
+  --color-julieta: #e3173a;
+  --color-julieta-dark: #b80f2c;
+  --color-blush: #f7c6cc;
+  --color-grid: #f3d3d7;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--color-paper);
-  background-image: radial-gradient(#dfd3c3 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 26px 26px;
   color: var(--color-ink);
 }
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Tarjeta tipo sticker: borde tinta + sombra dura como en las agendas */
+.sticker {
+  background: #fffdfa;
+  border: 2px solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.sticker-sm {
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.press {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.press:hover {
+  transform: translate(-1px, -1px);
+}
+
+.press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+.paper-grid {
+  background-color: #fffdfa;
+  background-image:
+    linear-gradient(#f1dcdf 1px, transparent 1px),
+    linear-gradient(90deg, #f1dcdf 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
 }
